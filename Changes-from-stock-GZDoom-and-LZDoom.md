@@ -42,6 +42,10 @@
 \wadsrc\static\zscript\menu\readthis.txt
 >Adds the ability to go backwards in the "Read This" screen, along with more controls.
 
+## LZDoom (XP/32-bit) edits
+\src\CMakeLists.txt
+>Add pagedefs.cpp to list.
+
 ## GEC source edits
 \src\doomdef.h<br/>\src\f_wipe.h<br/>\src\g_game.cpp<br/>\src\gi.h<br/>\src\v_video.h
 >Unused placebos.
