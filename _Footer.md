@@ -1,0 +1,1 @@
+Chex&#8482; and Chex Quest&#8482; are trademarks of General Mills, Inc. Chex Quest 3 (game data files, e.g. IPK3, PK3, WAD) cannot be bought or sold under any circumstances.
