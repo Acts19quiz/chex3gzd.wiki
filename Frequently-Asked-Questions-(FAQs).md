@@ -1,0 +1,84 @@
+## Will mods already released for Chex Quest 3/chex3.wad be compatible with Chex Quest 3 v2.0/chex3gzd.ipk3?
+
+Yes! All mods previously released for Chex Quest 3 will still be fully compatible with chex3gzd.ipk3. Mod creators making mods a certain way for chex3.wad won't have to do anything different for chex3gzd.ipk3, either.
+
+The only change is possibly on the user hardware end, with the minimum ZDoom version pushed up from 2.3.0 to 2.7.0.
+
+## The display doesn't look smooth and interpolated like in the trailer video! How can I get it to look like that?
+
+First, you need to make sure you're using OpenGL rendering. You can do that either by selecting that option after starting chex3gzd.exe, or by going into the in-game menu, selecting OPTIONS>CHANGE RENDERING OUTPUT>HARDWARE ACCELERATION, then selecting OPENGL-ACCELERATED. You'll need to restart Chex Quest 3 for this change to take effect. Keep in mind that if your computer is ancient or doesn't support OpenGL version 2.x, this may fail, and you'll be forced back to the SOFTWARE RENDERER.
+
+After restarting Chex Quest 3, go to OPTIONS>DISPLAY OPTIONS>OPENGL RENDERER>TEXTURE OPTIONS, and set TEXTURE FILTER MODE to TRILINEAR.
+
+Optionally, you can also go to OPTIONS>DISPLAY OPTIONS>OPENGL RENDERER, and set SECTOR LIGHT MODE to DARK to complete the look.
+
+## What other DOOM source ports can I use besides chex3gzd.exe?
+
+You don't have to use the included engine (chex3gzd.exe) if you don't want to. Though the expanded help (F1), videos, and teaser demos won't work, there are alternate engines you can download separately and play Chex Quest 3 v2.x (chex3gzd.ipk3) with (this is also not an exhaustive list):
+
+* [ZDoom](https://zdoom.org/downloads) (minimum version 2.7.0)
+* [Zandronum](https://zandronum.com/) (minimum version 3.0)
+* [Q-Zandronum](http://qzandronum.com/)
+* [QZDoom](https://zdoom.org/files/qzdoom/bin/) (**_maximum_** version 2.0.0)
+* [LZDoom](https://github.com/drfrag666/gzdoom/releases/tag/3.88b) (3.88b)
+* [GZDoom](https://zdoom.org/downloads) (1.7.0 is the minimum version that will run chex3gzd.ipk3, but the dynamic lights won't render correctly on 3D sectors up through g2.2.0. g2.3.0 though g2.4.0 is the sweet spot for older GZDoom. g3.0.0 through g3.3.2 is actually worse than g2.2.0 and below due to all dynamic lights being rendered the wrong size. g4.8.0 or later should be fine, provided your computer can run it.)
+
+## Why on Earth is the GZDoom requirement for modern versions (4.8.0) so high!? Chex Quest isn't supposed to be that complicated.
+
+This actually stems from a bug _either_ in the way GZDoom interprets resources from the WidePix project (game_widescreen_gfx.pk3) _or_ within how that PK3 is constructed. WidePix, as of GZDoom 4.7.1, includes Chex Quest widescreen graphics, and by default these are loaded when a Chex Quest IWAD (like this one, or chex.wad/chex3.wad) is used. Versions of some of WidePix's widescreen Chex Quest backgrounds with important updates are included within chex3gzd.ipk3. Most of them work without issue, but issues arise with two specific files: CREDIT (what you see when you beat the first episode, or "Rescue on Bazoik") and HELP1 (accessed by pressing F1).
+
+The specific bug is that those two files can't be replaced. No matter where you put those two files in your new Chex IWAD, GZDoom will always substitute the originals in game_widescreen_gfx.pk3 for them. It's notable that these are the only two files located in the "filter/chex" directory as opposted to "filter/chex.chex1" or "filter/chex.chex3". This was done probably to save a few kilobytes and prevent duplicate files, but it does create the described issue. It's very much worth noting that this bug doesn't occur with the files in the latter two directories. Those accept replacement graphics (as they should).
+
+The end result of this bug is that, since I can't _replace_ those two widescreen graphics like I need to, their load has to be prevented via some other means. The "LoadWidescreen" IWADINFO property does exactly that, but it wasn't introduced until GZDoom g4.8.0 (or g4.8pre-71). This means any version of GZDoom that supports IWADINFO crashes if it's earlier than g4.8.0—i.e., g3.2.0 to g4.7.1. This also means LZDoom must be 3.88b. ZDoom is unaffected, as is Zandronum, and any version of GZDoom lacking IWADINFO support (g1.7.0-g3.1.0). The provided executable for Chex 3 GZD also works.
+
+[The bug was briefly explored](https://forum.zdoom.org/viewtopic.php?f=46&t=67843&start=360#p1204983), but no conclusion or explanation for this phenomenon was reached. chex3gzd.ipk3's A quick fix for this bug would be to move CREDIT and HELP1 from their current location in game_widescreen_gfx.pk3 to duplicates in "filter/chex.chex1" and "filter/chex.chex3". However, a deeper dive into why GZDoom behaves like this and doesn't allow replacements for the generic Chex directory would be a more constructive investigation.
+
+The short answer is that if WidePix worked correctly and "LoadWidescreen" wasn't necessary, GZDoom g4.4.0 would be the benchmark; and if widescreen graphics support wasn't needed at all, g3.8.0 would be the benchmark (g3.0.0-3.1.0 would work, but have a lighting effects rendering bug).
+
+## Help! chex3gzd.ipk3 acts like DOOM when I play with Zandronum, Flemoids drop ammo, etc.
+
+Chex Quest 3 v2.0/chex3gzd.ipk3 has been extensively tested, and these behaviours aren't inherent to it—i.e., this isn't a chex3gzd bug, but a user configuration error.
+
+The reason this happens with Zandronum (and original ZDoom) is because these slightly older ZDoom derivatives don't yet recognize and search for fully custom IWADs with the .ipk3 file extension. They have zero trouble playing the files, they just don't know to look for them. If you try to drag chex3gzd.ipk3 onto zandronum.exe, what it will do is apply it as a PWAD to an IWAD in your DOOM directory. Thus, you're actually not playing Chex Quest at all! Zandronum is applying chex3gzd.ipk3 as a PWAD to your DOOM2.WAD because that's what it thinks you told it to do.
+
+Modern GZDoom doesn't have this issue because it recognizes custom IPK3s and iwadinfo lumps.
+
+To prevent this from happening, either use [ZDL](https://zdoom.org/wiki/ZDL) to setup a custom game with chex3gzd.ikp3 as the "IWAD" and Zandronum as the "Source port", or use a .bat file in the Zandronum directory with "zandronum -iwad chex3gzd[version#].ipk3" as the contents. This shouldn't be an issue with online play since IDE or Doomseeker should automatically look for and use the correct WADs.
+
+## I thought Chex 3 GZD was compatible with Windows XP. It crashes when I start it. What gives?
+
+First thing first, you need to download the 32-bit version of Chex 3 GZD (even if you're using 64-bit Windows XP!). You also need to download [this ZIP archive](https://www.chexquest3.com/downloads/LZDoom_3.87c_XP_fix.zip) ([mirror link](https://github.com/drfrag666/gzdoom/releases/download/3.87c/LZDoom_3.87c_XP_fix.zip)) and replace the OpenAL32.dll in your current chex3gzd directory with the one in the ZIP archive.
+
+## Why fork LZDoom and not regular GZDoom?
+
+While the Chex Quest 3 GZD data file (chex3gzd.ipk3) can be run on many source ports, the idea is for the included front end with CQ3-specific features to run on as many computers as possible, including older ones which may not support OpenGL 3.x. The latest Chex Quest 3 version doesn't use advanced GZDoom rendering features demanding newer OpenGL outside of standard dynamic lights and brightmaps, so there would be little to no benefit using OpenGL 3.
+
+Standard ZDoom practice has been to maintain support for older systems only for as long as it doesn't impact performance or compatibility on newer ones. Newer GZDoom features aren't needed, and the only requirement here is that it runs Chex Quest 3 v2 effectively, fully and error free, not run the latest and flashiest DOOM mods. Therefore, there would be no benefit to discarding support for older systems (e.g., OpenGL 2, Windows XP) when newer features aren't even used, i.e. a trade-off for nothing in return.
+
+## Is newer GZDoom really that bad? Why not go even earlier and support Y2K-era PCs?
+
+To maintain potential commercial viability, it was deemed that a GPL v3 source port would be needed. That eliminated original ZDoom, and any GZDoom older than g3.0.0. Furthermore, versions between g3.0.0 and g3.3.2 have a bad glitch in the dynamic light generation that causes them to appear inordinately small. g3.4.0 or later would be required (LZDoom is forked from GZDoom g3.3.2, but fixes the dynamic lights issue).
+
+As for why g3.7.0 (or later) wasn't used, the primary reason is a still-unexplained glitch that causes crashes when saving within CQ3 E3M2 and E3M4. This is particularly troublesome since the vast majority of users will have "AUTOSAVE" enabled by default, which will cause a crash as soon as entering these levels through normal means (like the previous levels). The levels can otherwise be played through normally if AUTOSAVE is disabled and players never save in these maps (or enter directly with ZDL, the "-map" command line parameter, or the "map E3M#" console command). This crash happens in GZDoom versions past g3.6.0, the original chex3.wad, and testing has indicated the new chex3gzd.ipk3 as well.
+
+The crashes only occur on certain older and/or weaker hardware, like integrated graphics chips otherwise compatible with OpenGL 2.x. High-power discrete graphics cards running OpenGL 4.x seem unaffected. Postmortem console debugging has suggested some sort of fault loading DECORATE objects unique to those maps, specifically the E3M2 PropModelRocket and E3M4 pine tree (PropStalagtite). There's nothing in the DECORATE of those objects unique compared to others, so why they would fail to load properly is a mystery.
+
+For compatibility across as many systems as possible, again I defer to the newest working version. No features unique to g3.7.0 and later are used for Chex Quest 3 v2.0's level or character design (and the few features used for programming reasons are backported to Chex 3 GZD). In fact, while it uses advanced GZDoom features like dynamic lighting, they're not required, and it will work on anything as old as classic ZDoom 2.7.0 and Zandronum 3.0.
+
+## Can I fork and use Chex 3 GZD for a project of mine?
+
+Chex 3 GZD inherits the GPL v3 of GZDoom, so you're free to fork and incorporate its code into your own project if desired, including commercial use (with some extra steps, like not using zd_extra.pk3 or game_support.pk3, and you should probably use your own program icons).
+
+The data files (files with .ipk3, .pk3, and .wad extension), though, are a different matter. There are many different authors who contributed to them, and Chex is also a General Mills brand and trademark. You may not use or sale those for commercial use. If you just want to modify the data files for your own use or mod, you should be good to do that. See [Creative Commons — Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/) for details.
+
+## I just looked deep into the code and saw a duplicate D_StartTitle call named D_19StartTitle. Why do that?
+
+This is due to a quirk of the renderer timer. Ideally, this would not be necessary. PAGEDEFS allows one to set both a start page from program execution, as well as a second page that is automatically went to on any event that quits a game without exiting the program (like F7). In CQmpg.pk3/CQsmk.pk3, the former is of course the intro movie page, while the end movie page was originally meant to be the latter. This is a convenient setup that would in theory not require a hack like this.
+
+The problem is the end movie needs to be called after single player completions of E1M5, and for whatever reason the renderer timer runs PAGEDEFS at a slightly slower speed if it's called from within a level rather than a gameplay-exiting event like F7. This causes the audio and video to go out of sync, necessitating 'speeding up' the end video animation sequence by decreasing the number of tics each frame runs for. Thus the need to have a version of D_StartTitle in the code that calls a specific PAGEDEFS page (in this case, one defined by a new PAGEDEFS property added by me, "setendpage"), a new one called specifically by the level ending event and not just any gameplay ending event (the generic gameplay ending page is now just the title screen).
+
+A side benefit of this is it allows E1M5 exits to call the end video, while F7 calls the generic video wipe (or none if that's what users have set) to title start.
+
+## Wait, is this named Chex Quest 3 or Chex 3 GZD?
+
+Chex Quest 3 refers both to the game as a whole as well as the core IWAD. Chex 3 GZD is the name specifically for the engine (chex3gzd.exe).
