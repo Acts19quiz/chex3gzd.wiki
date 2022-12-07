@@ -50,6 +50,9 @@
 >Imported "LoadWidescreen" function from [LZDoom 3.88b](https://github.com/drfrag666/gzdoom/releases/tag/3.88b)/GZDoom development version [fba5c78](https://zdoom.org/Changelog/fba5c78/files).
 
 ## GEC source edits
+\src\d_main.cpp
+>Provides [GEC] PAGEDEFS actions to core engine actions (including D_19StartTitle).
+
 \src\doomdef.h<br/>\src\f_wipe.h<br/>\src\g_game.cpp<br/>\src\gi.h<br/>\src\v_video.h
 >Unused placebos.
 
