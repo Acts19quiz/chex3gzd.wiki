@@ -16,7 +16,7 @@
 >Remaps lights.pk3 and brightmaps.pk3 to cq3gldef.pk3 and cq3smk.pk3, respectively. Also provides [GEC] PAGEDEFS actions to core engine actions (including D_19StartTitle). Formerly in chex3.exe, this would also change the start-up banner colour, but this is now handled externally with iwadinfo.<br/><br/>cq3help.pk3 load reference.<br/><br/>Linux version ("#ifdef \_\_unix\_\_") edited to always load movies since GZDoom's Linux version of the IWAD selection dialogue box lacks those options (unlike the Windows version), or any options beyond selecting an IWAD (on Windows, this is where users are expected to choose whether or not to load brightmaps or dynamic lights, as well as select Fullscreen).
 
 \src\d_main.h
->Enables PAGEDEFS function "setrestarpage" (including D_19StartTitle).
+>cq3help.pk3 load reference.
 
 \src\namedef.h
 >Defines the "Flem"-type damage.
