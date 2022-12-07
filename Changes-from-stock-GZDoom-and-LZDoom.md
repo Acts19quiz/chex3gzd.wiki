@@ -21,9 +21,6 @@
 \src\namedef.h
 >Defines the "Flem"-type damage.
 
-\src\p_lnspec.cpp
->75:Teleport_EndGame hack to make it play the END movie (using D_19StartTitle).
-
 \src\p_mobj.cpp
 >Make the Flem Mine do "Flem"-type damage so they don't harm other Flemoids when attacking. Still strange that slam damage type or behavior can't be modified outside of this EXE edit (besides using ZScript).
 
@@ -51,6 +48,9 @@
 
 \src\d_main.h
 >Enables PAGEDEFS function "setrestarpage" (including D_19StartTitle).<br/><br/>Imported "LoadWidescreen" function from [LZDoom 3.88b](https://github.com/drfrag666/gzdoom/releases/tag/3.88b)/GZDoom development version [fba5c78](https://zdoom.org/Changelog/fba5c78/files).
+
+\src\p_lnspec.cpp
+>75:Teleport_EndGame hack to make it play the END movie (using D_19StartTitle).
 
 ## GEC source edits
 \src\d_main.cpp
