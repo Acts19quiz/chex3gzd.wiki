@@ -24,7 +24,7 @@
 \src\version.h
 >Make the EXE display Chex names in the default start-up banner header, when it makes INI files, etc.<br/><br/>cq3help.pk3 definition.
 
-\src\common\rendering\gl_load\gl_interface.cpp
+\src\common\rendering\gl_load\gl_interface.cpp (GZDoom only)
 >Make the Unsupported OpenGL Version launch error more helpful (Chex 3 GZD's user-base isn't currently active GZDoom users).
 
 \src\playsim\p_mobj.cpp (LZDoom is \src\p_mobj.cpp)
