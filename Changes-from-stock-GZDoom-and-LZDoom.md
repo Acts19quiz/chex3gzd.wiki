@@ -24,9 +24,6 @@
 \src\version.h
 >Make the EXE display Chex names in the default start-up banner header, when it makes INI files, etc.<br/><br/>cq3help.pk3 definition.
 
-\src\intermission\intermission.cpp
->Runs END movie/D_19StartTitle during Intermission.
-
 \src\playsim\p_mobj.cpp (LZDoom is \src\p_mobj.cpp)
 >Make the Flem Mine do "Flem"-type damage so they don't harm other Flemoids when attacking. Still strange that slam damage type or behavior can't be modified outside of this EXE edit (besides using ZScript).
 
@@ -51,6 +48,9 @@
 
 \src\p_lnspec.cpp
 >75:Teleport_EndGame hack to make it play the END movie (using D_19StartTitle).
+
+\src\intermission\intermission.cpp
+>Runs END movie/D_19StartTitle during Intermission.
 
 ## GEC source edits
 \src\d_main.cpp
