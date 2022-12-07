@@ -10,7 +10,7 @@
 >Modify the default Alt+# chat macros because, after all these years, there's still no way to modify the defaults despite DeHackEd and every other tool available. :-/
 
 \src\d_iwad.cpp
->Correct the IWAD not found error message to display Chex names instead of DOOM ones.<br/><br/>(g3.6.0_legacy branch only) Also edited to force the IWAD selection box to always display even if there is only one IWAD present. This is because the IWAD selection box isn't just used to select an IWAD. It's also the box used to selectively load dynamic light options, and denying this option to users that only have one IWAD present in the program directory (a common occurrence, particularly in the case of Chex 3 GZD) means the option to load these separate PK3s is rarely if ever displayed. In CQ3's case, this means a single PK3 combining dynamic lights and brightmaps for sprites, and the movie videos presented as the other option.<br/><br/>This change now also means the program (finally) respects users' choice to have "SHOW IWAD SELECTION DIALOGUE" set to "ON", and those that don't want it to show up every time can still set it to "OFF" in OPTIONS>MISCELLANEOUS OPTIONS.<br/><br/>cq3help.pk3 load function.<br/><br/>Imported "LoadWidescreen" function from [LZDoom 3.88b](https://github.com/drfrag666/gzdoom/releases/tag/3.88b)/GZDoom development version [fba5c78](https://zdoom.org/Changelog/fba5c78/files).
+>Correct the IWAD not found error message to display Chex names instead of DOOM ones.<br/><br/>Also edited to force the IWAD selection box to always display even if there is only one IWAD present. This is because the IWAD selection box isn't just used to select an IWAD. It's also the box used to selectively load dynamic light options, and denying this option to users that only have one IWAD present in the program directory (a common occurrence, particularly in the case of Chex 3 GZD) means the option to load these separate PK3s is rarely if ever displayed. In CQ3's case, this means a single PK3 combining dynamic lights and brightmaps for sprites, and the movie videos presented as the other option.<br/><br/>This change now also means the program (finally) respects users' choice to have "SHOW IWAD SELECTION DIALOGUE" set to "ON", and those that don't want it to show up every time can still set it to "OFF" in OPTIONS>MISCELLANEOUS OPTIONS.<br/><br/>cq3help.pk3 load function.
 
 \src\d_main.cpp
 >Remaps lights.pk3 and brightmaps.pk3 to cq3gldef.pk3 and cq3smk.pk3, respectively. Also provides [GEC] PAGEDEFS actions to core engine actions (including D_19StartTitle). Formerly in chex3.exe, this would also change the start-up banner colour, but this is now handled externally with iwadinfo.<br/><br/>cq3help.pk3 load reference.<br/><br/>Linux version ("#ifdef \_\_unix\_\_") edited to always load movies since GZDoom's Linux version of the IWAD selection dialogue box lacks those options (unlike the Windows version), or any options beyond selecting an IWAD (on Windows, this is where users are expected to choose whether or not to load brightmaps or dynamic lights, as well as select Fullscreen).
@@ -45,6 +45,9 @@
 ## LZDoom (XP/32-bit) edits
 \src\CMakeLists.txt
 >Add pagedefs.cpp to list.
+
+\src\d_iwad.cpp
+>Imported "LoadWidescreen" function from [LZDoom 3.88b](https://github.com/drfrag666/gzdoom/releases/tag/3.88b)/GZDoom development version [fba5c78](https://zdoom.org/Changelog/fba5c78/files).
 
 ## GEC source edits
 \src\doomdef.h<br/>\src\f_wipe.h<br/>\src\g_game.cpp<br/>\src\gi.h<br/>\src\v_video.h
