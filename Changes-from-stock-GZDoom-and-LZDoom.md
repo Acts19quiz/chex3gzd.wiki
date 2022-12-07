@@ -24,6 +24,9 @@
 \src\version.h
 >Make the EXE display Chex names in the default start-up banner header, when it makes INI files, etc.<br/><br/>cq3help.pk3 definition.
 
+\src\common\rendering\gl_load\gl_interface.cpp
+>Make the Unsupported OpenGL Version launch error more helpful (Chex 3 GZD's user-base isn't currently active GZDoom users).
+
 \src\playsim\p_mobj.cpp (LZDoom is \src\p_mobj.cpp)
 >Make the Flem Mine do "Flem"-type damage so they don't harm other Flemoids when attacking. Still strange that slam damage type or behavior can't be modified outside of this EXE edit (besides using ZScript).
 
