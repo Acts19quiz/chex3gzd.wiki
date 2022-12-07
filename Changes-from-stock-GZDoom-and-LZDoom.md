@@ -33,7 +33,7 @@
 \src\win32\deadguy.bmp<br/>\src\win32\icon1.ico<br/>\src\win32\zdoom.rc
 >Change the file description of the Windows EXE and IWAD loader, and DOOM references in the Windows crash box..
 
-\wadsrc\static\zscript\menu\readthis.txt
+\wadsrc\static\zscript\ui\menu\readthis.txt
 >Adds the ability to go backwards in the "Read This" screen, along with more controls.
 
 ## LZDoom (XP/32-bit) edits
