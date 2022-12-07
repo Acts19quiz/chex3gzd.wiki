@@ -115,4 +115,4 @@
 <tr><td>libopenal-dev</td><td>1.18.2-2</td></tr>
 <tr><td>libsndfile1-dev</td><td>1.0.28-4ubuntu0.18.04.1</td></tr>
 </table>
-Additionally, users of the Linux version may need to download and install libsdl2-2.0-0.
+Additionally, users of the Linux version of the chex3gzd-xp branch may need to download and install [libsdl2-2.0-0](https://packages.ubuntu.com/search?suite=default&section=all&arch=any&keywords=libsdl2-2.0-0&searchon=names). Users of the modern branch may additionally need to install [libdecor-0-0](https://packages.ubuntu.com/search?suite=default&section=all&arch=any&keywords=libdecor-0-0&searchon=names) and [libdecor-0-plugin-1-cairo](https://packages.ubuntu.com/search?suite=default&section=all&arch=any&keywords=libdecor-0-plugin-1-cairo&searchon=names).
