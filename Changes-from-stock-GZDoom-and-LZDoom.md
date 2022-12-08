@@ -98,11 +98,11 @@
 >Originally changed to make chex-named INI user configuration files, but this is now included with the version.h edits.
 
 \src\st_stuff.cpp
->Originally changed because the ZDoom 2.3.1 Chex cheat codes were wrong, but as of now the corrected CQ3 change is default behaviour in ZDoom/GZDoom.
+>Originally changed because the ZDoom 2.3.1 Chex cheat codes were wrong, but as of now the corrected CQ3 change is default behaviour in ZDoom/GZDoom.   ([libsdl2-2.0-0](https://packages.ubuntu.com/search?keywords=libsdl2-2.0-0&searchon=names&section=all))
 
 ## CMake 3.24.2/3.10.2 build settings
 <table>
-<tr><td>Specify the generator for this project</td><td colspan=2>Visual Studio 17 2022<br/>(Version 14.0.25431.01 Update 3)</td><td>Unix Makefiles<br/>(make 4.1-9.1ubuntu1)  ([libsdl2-2.0-0](https://packages.ubuntu.com/search?keywords=libsdl2-2.0-0&searchon=names&section=all))</td></tr>
+<tr><td>Specify the generator for this project</td><td colspan=2>Visual Studio 17 2022<br/>(Version 14.0.25431.01 Update 3)</td><td>Unix Makefiles<br/>(make 4.1-9.1ubuntu1)</td></tr>
 <tr><td>Optional platform for generator</td><td>Win32</td><td>x64</td><td>n/a</td></tr>
 <tr><td>Optional toolset to use (argument to -T)</td><td>v141_xp</td><td>n/a</td><td>n/a</td></tr>
 <tr><td>CMAKE_BUILD_TYPE</td><td colspan=3>Release</td></tr>
