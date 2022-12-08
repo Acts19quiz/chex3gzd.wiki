@@ -59,7 +59,7 @@
 >75:Teleport_EndGame hack to make it play the END movie (using D_19StartTitle).
 
 \src\intermission\intermission.cpp
->Runs END movie/D_19StartTitle during Intermission. ([libsdl2-2.0-0](https://packages.ubuntu.com/search?keywords=libsdl2-2.0-0&searchon=names&section=all))
+>Runs END movie/D_19StartTitle during Intermission.
 
 ## GEC source edits
 \src\d_main.cpp
@@ -87,7 +87,7 @@
 >Defines the "resetanimations" PAGEDEFS command.
 
 ## New GEC files
-\src\pagedefs.cpp
+\src\pagedefs.cpp ([libsdl2-2.0-0](https://packages.ubuntu.com/search?keywords=libsdl2-2.0-0&searchon=names&section=all))
 >Additional "EndPage/setendpage" function added.<br/><br/>Minor changes to fall in line with LZDoom 3.87 coding.<br/><br/>fixed_t references changed to double to fix 64-bit builds.
 
 \src\pagedefs.h
