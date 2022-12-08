@@ -106,7 +106,7 @@
 <tr><td>SEND_ANON_STATS</td><td colspan=3>-</td></tr>
 <tr><td>ZDOOM_EXE_NAME</td><td>chex3gzd-xp</td><td colspan=2>chex3gzd</td></tr>
 </table>
-The main program branch needs at least Microsoft Visual Studio 16 2019. The LZDoom chex3gzd-xp for Windows XP/32-bit PCs can be built with Visual Studio 14 2015.
+The main program branch needs at least Microsoft Visual Studio 16 2019. The LZDoom chex3gzd-xp branch for Windows XP/32-bit PCs can be built with Visual Studio 14 2015.
 
 ## Linux libraries used for Linux build
 <table>
