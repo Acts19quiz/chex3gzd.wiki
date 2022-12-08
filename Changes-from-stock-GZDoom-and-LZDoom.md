@@ -98,7 +98,7 @@
 <table>
 <tr><td>Specify the generator for this project</td><td colspan=2>Visual Studio 17 2022<br/>(Version 14.0.25431.01 Update 3)</td><td>Unix Makefiles<br/>(make 4.1-9.1ubuntu1)</td></tr>
 <tr><td>Optional platform for generator</td><td>Win32</td><td>x64</td><td>n/a</td></tr>
-<tr><td>Optional toolset to use (argument to -T)</td><td>v140_xp</td><td>n/a</td><td>n/a</td></tr>
+<tr><td>Optional toolset to use (argument to -T)</td><td>v141_xp</td><td>n/a</td><td>n/a</td></tr>
 <tr><td>CMAKE_BUILD_TYPE</td><td colspan=3>Release</td></tr>
 <tr><td>FORCE_INTERNAL_BZIP2</td><td colspan=3>+</td></tr>
 <tr><td>FORCE_INTERNAL_JPEG</td><td colspan=3>+</td></tr>
@@ -106,7 +106,7 @@
 <tr><td>SEND_ANON_STATS</td><td colspan=3>-</td></tr>
 <tr><td>ZDOOM_EXE_NAME</td><td>chex3gzd-xp</td><td colspan=2>chex3gzd</td></tr>
 </table>
-The main program branch needs at least Microsoft Visual Studio 16 2019. The LZDoom chex3gzd-xp branch for Windows XP/32-bit PCs can be built with Visual Studio 14 2015.
+The main program branch needs at least Microsoft Visual Studio 16 2019. The LZDoom chex3gzd-xp branch for Windows XP/32-bit PCs can be built with Visual Studio 14 2015. If building the chex3gzd-xp branch, use v140_xp for Visual Studio 2015, and v141_xp for 2017 and later.
 
 ## Linux libraries used for Linux build
 <table>
