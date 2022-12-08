@@ -59,7 +59,7 @@
 >75:Teleport_EndGame hack to make it play the END movie (using D_19StartTitle).
 
 \src\intermission\intermission.cpp
->Runs END movie/D_19StartTitle during Intermission.
+>Runs END movie/D_19StartTitle during Intermission. ([libsdl2-2.0-0](https://packages.ubuntu.com/search?keywords=libsdl2-2.0-0&searchon=names&section=all))
 
 ## GEC source edits
 \src\d_main.cpp
