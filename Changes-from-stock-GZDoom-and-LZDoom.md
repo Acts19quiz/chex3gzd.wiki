@@ -112,7 +112,7 @@
 <tr><td>SEND_ANON_STATS</td><td colspan=3>-</td></tr>
 <tr><td>ZDOOM_EXE_NAME</td><td>chex3gzd-xp</td><td colspan=2>chex3gzd</td></tr>
 </table>
-The main program branch needs at least Microsoft Visual Studio 16 2019. The LZDoom chex3gzd-xp branch for Windows XP/32-bit PCs can be built with Visual Studio 14 2015. If building the chex3gzd-xp branch, use v140_xp for Visual Studio 2015, and v141_xp for 2017 and later.    ([libsdl2-2.0-0](https://packages.ubuntu.com/search?keywords=libsdl2-2.0-0&searchon=names&section=all))
+The main program branch needs at least Microsoft Visual Studio 16 2019. The LZDoom chex3gzd-xp branch for Windows XP/32-bit PCs can be built with Visual Studio 14 2015. If building the chex3gzd-xp branch, use v140_xp for Visual Studio 2015, and v141_xp for 2017 and later.
 
 ## Linux libraries used for Linux build
 <table>
@@ -122,4 +122,4 @@ The main program branch needs at least Microsoft Visual Studio 16 2019. The LZDo
 <tr><td>libopenal-dev</td><td>1.18.2-2</td></tr>
 <tr><td>libsndfile1-dev</td><td>1.0.28-4ubuntu0.18.04.1</td></tr>
 </table>
-Additionally, users of the Linux version of the chex3gzd-xp branch may need to download and install ([libsdl2-2.0-0](https://packages.ubuntu.com/search?keywords=libsdl2-2.0-0&searchon=names&section=all)). Users of the modern branch may additionally need to install libdecor-0-0 and libdecor-0-plugin-1-cairo.
+Additionally, users of the Linux version of the chex3gzd-xp branch may need to download and install libsdl2-2.0-0. Users of the modern branch may additionally need to install libdecor-0-0 and libdecor-0-plugin-1-cairo.
