@@ -98,7 +98,7 @@
 >Originally changed to make chex-named INI user configuration files, but this is now included with the version.h edits.
 
 \src\st_stuff.cpp
->Originally changed because the ZDoom 2.3.1 Chex cheat codes were wrong, but as of now the corrected CQ3 change is default behaviour in ZDoom/GZDoom.   ([libsdl2-2.0-0](https://packages.ubuntu.com/search?keywords=libsdl2-2.0-0&searchon=names&section=all))
+>Originally changed because the ZDoom 2.3.1 Chex cheat codes were wrong, but as of now the corrected CQ3 change is default behaviour in ZDoom/GZDoom.
 
 ## CMake 3.24.2/3.10.2 build settings
 <table>
@@ -112,7 +112,7 @@
 <tr><td>SEND_ANON_STATS</td><td colspan=3>-</td></tr>
 <tr><td>ZDOOM_EXE_NAME</td><td>chex3gzd-xp</td><td colspan=2>chex3gzd</td></tr>
 </table>
-The main program branch needs at least Microsoft Visual Studio 16 2019. The LZDoom chex3gzd-xp branch for Windows XP/32-bit PCs can be built with Visual Studio 14 2015. If building the chex3gzd-xp branch, use v140_xp for Visual Studio 2015, and v141_xp for 2017 and later.
+The main program branch needs at least Microsoft Visual Studio 16 2019. The LZDoom chex3gzd-xp branch for Windows XP/32-bit PCs can be built with Visual Studio 14 2015. If building the chex3gzd-xp branch, use v140_xp for Visual Studio 2015, and v141_xp for 2017 and later.    ([libsdl2-2.0-0](https://packages.ubuntu.com/search?keywords=libsdl2-2.0-0&searchon=names&section=all))
 
 ## Linux libraries used for Linux build
 <table>
