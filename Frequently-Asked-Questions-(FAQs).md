@@ -41,9 +41,9 @@ Modern GZDoom doesn't have this issue because it recognizes custom IPK3s and iwa
 
 To prevent this from happening, either use [ZDL](https://zdoom.org/wiki/ZDL) to setup a custom game with chex3gzd.ikp3 as the "IWAD" and Zandronum as the "Source port", or use a .bat file in the Zandronum directory with "zandronum -iwad chex3gzd[version#].ipk3" as the contents. This shouldn't be an issue with online play since IDE or Doomseeker should automatically look for and use the correct WADs.
 
-## I thought Chex 3 GZD was compatible with Windows XP. It crashes when I start it. What gives?
+## I thought Chex 3 GZD was compatible with Windows XP. It crashes when I start it ("chex3gzd.exe is not a valid Win32 application."). What gives?
 
-First thing first, you need to download the 32-bit version of Chex 3 GZD (even if you're using 64-bit Windows XP!). You also need to download [this ZIP archive](https://www.chexquest3.com/downloads/LZDoom_3.87c_XP_fix.zip) ([mirror link](https://github.com/drfrag666/gzdoom/releases/download/3.87c/LZDoom_3.87c_XP_fix.zip)) and replace the OpenAL32.dll in your current chex3gzd directory with the one in the ZIP archive.
+You likely downloaded the primary version of Chex 3 GZD. You need to download the Windows XP/32-bit version, a.k.a. the chex3gzd-xp branch. The application should be "chex3gzd-xp.exe".
 
 ## Why fork LZDoom and not regular GZDoom?
 
