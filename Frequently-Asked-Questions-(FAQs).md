@@ -25,6 +25,8 @@ You don't have to use the included engine (chex3gzd.exe) if you don't want to. T
 
 ## Why on Earth is the GZDoom requirement for modern versions (4.8.0) so high!? Chex Quest isn't supposed to be that complicated.
 
+Surprisingly, this actually has little to do with g4.8.0's introduction of Smacker video playback—I had already jury-rigged my own fork of LZDoom 3.87c that accomplished this feat. The problems go deeper than this.
+
 This actually stems from a bug _either_ in the way GZDoom interprets resources from the WidePix project (game_widescreen_gfx.pk3) _or_ within how that PK3 is constructed. WidePix, as of GZDoom 4.7.1, includes Chex Quest widescreen graphics, and by default these are loaded when a Chex Quest IWAD (like this one, or chex.wad/chex3.wad) is used. Versions of some of WidePix's widescreen Chex Quest backgrounds with important updates are included within chex3gzd.ipk3. Most of them work without issue, but issues arise with two specific files: CREDIT (what you see when you beat the first episode, or "Rescue on Bazoik") and HELP1 (accessed by pressing F1).
 
 The specific bug is that those two files can't be replaced. No matter where you put those two files in your new Chex IWAD, GZDoom will always substitute the originals in game_widescreen_gfx.pk3 for them. It's notable that these are the only two files located in the "filter/chex" directory as opposted to "filter/chex.chex1" or "filter/chex.chex3". This was done probably to save a few kilobytes and prevent duplicate files, but it does create the described issue. It's very much worth noting that this bug doesn't occur with the files in the latter two directories. Those accept replacement graphics (as they should).
