@@ -67,7 +67,7 @@ Chex 3 GZD inherits the GPL v3 of GZDoom, so you're free to fork and incorporate
 
 The data files (files with .ipk3, .pk3, and .wad extension), though, are a different matter. There are many different authors who contributed to them, and Chex is also a General Mills brand and trademark. You may not use or sale those for commercial use. If you just want to modify the data files for your own use or mod, you should be good to do that. See [Creative Commons — Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/) for details.
 
-## I just looked deep into the code and saw a duplicate D_StartTitle call named D_19StartTitle. Why do that?
+## I just looked deep into the code of the chex3gzd-xp branch ("chex3gzd_3.87c") and saw a duplicate D_StartTitle call named D_19StartTitle. Why do that?
 
 This is due to a quirk of the renderer timer. Ideally, this would not be necessary. PAGEDEFS allows one to set both a start page from program execution, as well as a second page that is automatically went to on any event that quits a game without exiting the program (like F7). In CQmpg.pk3/CQsmk.pk3, the former is of course the intro movie page, while the end movie page was originally meant to be the latter. This is a convenient setup that would in theory not require a hack like this.
 
