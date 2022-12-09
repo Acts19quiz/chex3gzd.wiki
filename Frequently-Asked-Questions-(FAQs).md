@@ -1,12 +1,6 @@
-## Will mods already released for Chex Quest 3/chex3.wad be compatible with Chex Quest 3 v2.0/chex3gzd.ipk3?
-
-Yes! All mods previously released for Chex Quest 3 will still be fully compatible with chex3gzd.ipk3. Mod creators making mods a certain way for chex3.wad won't have to do anything different for chex3gzd.ipk3, either.
-
-The only change is possibly on the user hardware end, with the minimum ZDoom version pushed up from 2.3.0 to 2.7.0.
-
 ## The display doesn't look smooth and interpolated like in the trailer video! How can I get it to look like that?
 
-First, you need to make sure you're using OpenGL rendering. You can do that either by selecting that option after starting chex3gzd.exe, or by going into the in-game menu, selecting OPTIONS>CHANGE RENDERING OUTPUT>HARDWARE ACCELERATION, then selecting OPENGL-ACCELERATED. You'll need to restart Chex Quest 3 for this change to take effect. Keep in mind that if your computer is ancient or doesn't support OpenGL version 2.x, this may fail, and you'll be forced back to the SOFTWARE RENDERER.
+First, you need to make sure you're using OpenGL rendering. You can do that either by selecting that option after starting chex3gzd.exe, or by going into the in-game menu, selecting OPTIONS>CHANGE RENDERING OUTPUT>HARDWARE ACCELERATION, then selecting OPENGL-ACCELERATED. You'll need to restart Chex Quest 3 for this change to take effect. Keep in mind that if your computer is ancient or doesn't support OpenGL version 3.3 (the primary release) or OpenGL version 2.x (the Windows XP/32-bit release, a.k.a. the chex3gzd-xp branch), this will fail, and you'll be forced back to the SOFTWARE RENDERER.
 
 After restarting Chex Quest 3, go to OPTIONS>DISPLAY OPTIONS>OPENGL RENDERER>TEXTURE OPTIONS, and set TEXTURE FILTER MODE to TRILINEAR.
 
