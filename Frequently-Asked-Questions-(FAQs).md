@@ -45,7 +45,7 @@ To prevent this from happening, either use [ZDL](https://zdoom.org/wiki/ZDL) to 
 
 You likely downloaded the primary version of Chex 3 GZD. You need to download the Windows XP/32-bit version, a.k.a. the chex3gzd-xp branch. The application should be "chex3gzd-xp.exe".
 
-## I don't have Windows XP or a 32-bit computer, but I still can't run the standard version of Chex 3 GZD. Will the Windows XP branch (chex3gzd-xp) still work?
+## I don't have Windows XP or a 32-bit computer, but I still can't run the standard version of Chex 3 GZD. Will the Windows XP branch (chex3gzd-xp) help me?
 
 Maybe! You'll never know until you try. That version is also helpful for 64-bit computers, including non-Windows ones, that have trouble with modern GZDoom's surprisingly-high system requirements if you're expecting 'engine to run that old game from the 90s'. chex3gzd-xp is helpful in these situations:
 
