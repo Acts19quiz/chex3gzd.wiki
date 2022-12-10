@@ -75,11 +75,27 @@ The crashes only occur on certain older and/or weaker hardware, like integrated 
 
 For compatibility across as many systems as possible, again I defer to the newest working version. No features unique to g3.7.0 and later are used for Chex Quest 3 v2.0's level or character design (and the few features used for programming reasons are backported to Chex 3 GZD). In fact, while it uses advanced GZDoom features like dynamic lighting, they're not required, and it will work on anything as old as classic ZDoom 2.7.0 and Zandronum 3.0.
 
-## Can I fork and use Chex 3 GZD for a project of mine?
+## There's a blank "dbigfont" lump in the filter folder of chex3gzd.ipk3. Is this an oversight?
 
-Chex 3 GZD inherits the GPL v3 of GZDoom, so you're free to fork and incorporate its code into your own project if desired, including commercial use (with some extra steps, like not using zd_extra.pk3 or game_support.pk3, and you should probably use your own program icons).
+No. It's very much deliberate! Most oddities like this found within Chex Quest 3 v2 have an esoteric reasoning behind it's inclusion and/or necessity—like this one. In this case, it's me duct taping a hole between GZDoom and Zandronum compatibility introduced by changes GZDoom made and features it removed.
 
-The data files (files with .ipk3, .pk3, and .wad extension), though, are a different matter. There are many different authors who contributed to them, and Chex is also a General Mills brand and trademark. You may not use or sale those for commercial use. If you just want to modify the data files for your own use or mod, you should be good to do that. See [Creative Commons — Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/) for details.
+Between version g3.7.2 and g3.8.0 of GZDoom, it changed the way large custom fonts are handled. In g3.7.2, a binary "dbigfont" lump was used, which was created with an old tool called "[imagetool](https://zdoom.org/wiki/ImageTool)". It's simple to work with, but limited to a few select characters. g3.8.0 introduced Unicode font support, where instead of a single binary lump, each individual font character was read from a lump whose name is that character's Unicode hexadecimal number. E.g., "@" is "003B.lmp". This also expands the character set to the entire Unicode set. This is very important for supporting specialized characters in other languages, including non-Latin-based ones. I consider this important for Chex Quest 3.
+
+More importantly for Chex Quest 3, though, is how GZDoom interprets the presence of both "dbigfont.lmp" and Unicode character lumps. If both are present, GZDoom will always ignore the Unicode lumps and default to "dbigfont.lmp". This is unacceptable behaviour in newer GZDoom since we definitely want the extra Unicode characters. However, older ZDoom and GZDoom, and LZDoom and Zandronum, can't use the Unicode lumps, and absolutely need "dbigfont". In other words, we need both present, and some method to make both work together in the same IWAD.
+
+Here we get to the removed features part of this. GZDoom g3.8.0 introduced a very useful IWADINFO property called "NoBigFont" that specifically excludes "dbigfont" from GZDoom's lump loading, allowing the Unicode lumps to be used while still preserving "dbigfont" for older GZDoom, Zandronum, etc. This feature is very useful for modders making custom IWADs. However, this feature was removed in GZDoom g4.1.0. It was replaced with the more-flexible "DeleteLumps", which can be used to selectively ignore any lump, including "dbigfont". This is good so far. However, g4.7.1 started gatekeeping it away from custom IWADs to where GZDoom can only read "DeleteLumps" from its own internal IWAD definitions. I assume this was done because GZDoom's creators saw no realistic use for it in the modding scene. Well....
+
+Now we need a workaround since these useful-to-IWAD-creator tools were removed from GZDoom's drawer. We already know if GZDoom encounters a "dbigfont" lump, it will load it and immediatley stop looking for Unicode lumps. **_However_**, if we deliberately feed it a buggy "dbigfont", it will consider it glitched and resume looking for substitutes: our Unicode lumps. **_And_**, if we use IWADINFO to filter it so only engines that support IWADINFO read it, we prevent ZDoom, Zandronum, etc. from loading our bugged "dbigfont" so they only load the good one in the base of chex3gzd.ipk3.
+
+This isn't ideal by any means. If Zandronum ever introduces IWADINFO support without Unicode font graphic support, we're in trouble. There are definitely better ways to handle this (i.e., "NoBigFont" and "DeleteLumps"), but since we no longer have access to these tools, this is the best we can do for now.
+
+Other oddities like this one can be attributed to these things:
+
+* Trying to maintain cross-compatibility between modern GZDoom and older ZDoom/GZDoom/LZDoom/Zandronum
+* Correcting an oversight with the original Chex Quest 3
+* Correcting an oversight with the way GZDoom interprets Chex Quest things
+* Removed GZDoom features
+* GZDoom bug
 
 ## I just looked deep into the code of the chex3gzd-xp branch ("chex3gzd_3.87c") and saw a duplicate D_StartTitle call named D_19StartTitle. Why do that?
 
@@ -88,6 +104,12 @@ This is due to a quirk of the renderer timer. Ideally, this would not be necessa
 The problem is the end movie needs to be called after single player completions of E1M5, and for whatever reason the renderer timer runs PAGEDEFS at a slightly slower speed if it's called from within a level rather than a gameplay-exiting event like F7. This causes the audio and video to go out of sync, necessitating 'speeding up' the end video animation sequence by decreasing the number of tics each frame runs for. Thus the need to have a version of D_StartTitle in the code that calls a specific PAGEDEFS page (in this case, one defined by a new PAGEDEFS property added by me, "setendpage"), a new one called specifically by the level ending event and not just any gameplay ending event (the generic gameplay ending page is now just the title screen).
 
 A side benefit of this is it allows E1M5 exits to call the end video, while F7 calls the generic video wipe (or none if that's what users have set) to title start.
+
+## Can I fork and use Chex 3 GZD for a project of mine?
+
+Chex 3 GZD inherits the GPL v3 of GZDoom, so you're free to fork and incorporate its code into your own project if desired, including commercial use (with some extra steps, like not using zd_extra.pk3 or game_support.pk3, and you should probably use your own program icons).
+
+The data files (files with .ipk3, .pk3, and .wad extension), though, are a different matter. There are many different authors who contributed to them, and Chex is also a General Mills brand and trademark. You may not use or sale those for commercial use. If you just want to modify the data files for your own use or mod, you should be good to do that. See [Creative Commons — Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/) for details.
 
 ## Wait, is this named Chex Quest 3 or Chex 3 GZD?
 
