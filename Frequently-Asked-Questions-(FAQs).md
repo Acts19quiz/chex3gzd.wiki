@@ -1,4 +1,4 @@
-# Technical help
+# Technical Help
 
 ## The display doesn't look smooth and interpolated like in the trailer video! How can I get it to look like that?
 
@@ -18,20 +18,6 @@ You don't have to use the included engine (chex3gzd.exe) if you don't want to. T
 * [QZDoom](https://zdoom.org/files/qzdoom/bin/) (**_maximum_** version 2.0.0)
 * [LZDoom](https://github.com/drfrag666/gzdoom/releases/tag/3.88b) (3.88b)
 * [GZDoom](https://zdoom.org/downloads) (1.7.0 is the minimum version that will run chex3gzd.ipk3, but the dynamic lights won't render correctly on 3D sectors up through g2.2.0. g2.3.0 though g2.4.0 is the sweet spot for older GZDoom. g3.0.0 through g3.3.2 is actually worse than g2.2.0 and below due to all dynamic lights being rendered the wrong size. g4.8.0 or later should be fine, provided your computer can run it.)
-
-## Why on Earth is the GZDoom requirement for modern versions (4.8.0) so high!? Chex Quest isn't supposed to be that complicated.
-
-Surprisingly, this actually has little to do with g4.8.0's introduction of Smacker video playback—I had already jury-rigged my own fork of LZDoom 3.87c that accomplished this feat. The problems go deeper than this.
-
-This actually stems from a bug _either_ in the way GZDoom interprets resources from the WidePix project (game_widescreen_gfx.pk3) _or_ within how that PK3 is constructed. WidePix, as of GZDoom 4.7.1, includes Chex Quest widescreen graphics, and by default these are loaded when a Chex Quest IWAD (like this one, or chex.wad/chex3.wad) is used. Versions of some of WidePix's widescreen Chex Quest backgrounds with important updates are included within chex3gzd.ipk3. Most of them work without issue, but issues arise with two specific files: CREDIT (what you see when you beat the first episode, or "Rescue on Bazoik") and HELP1 (accessed by pressing F1).
-
-The specific bug is that those two files can't be replaced. No matter where you put those two files in your new Chex IWAD, GZDoom will always substitute the originals in game_widescreen_gfx.pk3 for them. It's notable that these are the only two files located in the "filter/chex" directory as opposted to "filter/chex.chex1" or "filter/chex.chex3". This was done probably to save a few kilobytes and prevent duplicate files, but it does create the described issue. It's very much worth noting that this bug doesn't occur with the files in the latter two directories. Those accept replacement graphics (as they should).
-
-The end result of this bug is that, since I can't _replace_ those two widescreen graphics like I need to, their load has to be prevented via some other means. The "LoadWidescreen" IWADINFO property does exactly that, but it wasn't introduced until GZDoom g4.8.0 (or g4.8pre-71). This means any version of GZDoom that supports IWADINFO crashes if it's earlier than g4.8.0—i.e., g3.2.0 to g4.7.1. This also means LZDoom must be 3.88b. ZDoom is unaffected, as is Zandronum, and any version of GZDoom lacking IWADINFO support (g1.7.0-g3.1.0). All provided executables for Chex 3 GZD also works (including the LZDoom-based chex3gzd-xp branch since I backported necessary features from LZDoom 3.88b to 3.87c).
-
-[The bug was briefly explored](https://forum.zdoom.org/viewtopic.php?f=46&t=67843&start=360#p1204983), but no conclusion or explanation for this phenomenon was reached. chex3gzd.ipk3's A quick fix for this bug would be to move CREDIT and HELP1 from their current location in game_widescreen_gfx.pk3 to duplicates in "filter/chex.chex1" and "filter/chex.chex3". However, a deeper dive into why GZDoom behaves like this and doesn't allow replacements for the generic Chex directory would be a more constructive investigation.
-
-The short answer is that if WidePix worked correctly and "LoadWidescreen" wasn't necessary, GZDoom g4.4.0 would be the benchmark; and if widescreen graphics support wasn't needed at all, g3.8.0 would be the benchmark (g3.0.0-3.1.0 would work, but have a lighting effects rendering bug).
 
 ## Help! chex3gzd.ipk3 acts like DOOM when I play with Zandronum, Flemoids drop ammo, etc.
 
@@ -56,6 +42,22 @@ Maybe! You'll never know until you try. That version is also helpful for 64-bit 
 * Any 32-bit computer
 * Mac OS X 10.9 (Mavericks) to 10.11 (El Capitan)
 * Possibly older Linux OSs (it's hard to pin down numbers since the bottleneck is what versions of certain libs you can install)
+
+# More-detailed Questions and Answers
+
+## Why on Earth is the GZDoom requirement for modern versions (4.8.0) so high!? Chex Quest isn't supposed to be that complicated.
+
+Surprisingly, this actually has little to do with g4.8.0's introduction of Smacker video playback—I had already jury-rigged my own fork of LZDoom 3.87c that accomplished this feat. The problems go deeper than this.
+
+This actually stems from a bug _either_ in the way GZDoom interprets resources from the WidePix project (game_widescreen_gfx.pk3) _or_ within how that PK3 is constructed. WidePix, as of GZDoom 4.7.1, includes Chex Quest widescreen graphics, and by default these are loaded when a Chex Quest IWAD (like this one, or chex.wad/chex3.wad) is used. Versions of some of WidePix's widescreen Chex Quest backgrounds with important updates are included within chex3gzd.ipk3. Most of them work without issue, but issues arise with two specific files: CREDIT (what you see when you beat the first episode, or "Rescue on Bazoik") and HELP1 (accessed by pressing F1).
+
+The specific bug is that those two files can't be replaced. No matter where you put those two files in your new Chex IWAD, GZDoom will always substitute the originals in game_widescreen_gfx.pk3 for them. It's notable that these are the only two files located in the "filter/chex" directory as opposted to "filter/chex.chex1" or "filter/chex.chex3". This was done probably to save a few kilobytes and prevent duplicate files, but it does create the described issue. It's very much worth noting that this bug doesn't occur with the files in the latter two directories. Those accept replacement graphics (as they should).
+
+The end result of this bug is that, since I can't _replace_ those two widescreen graphics like I need to, their load has to be prevented via some other means. The "LoadWidescreen" IWADINFO property does exactly that, but it wasn't introduced until GZDoom g4.8.0 (or g4.8pre-71). This means any version of GZDoom that supports IWADINFO crashes if it's earlier than g4.8.0—i.e., g3.2.0 to g4.7.1. This also means LZDoom must be 3.88b. ZDoom is unaffected, as is Zandronum, and any version of GZDoom lacking IWADINFO support (g1.7.0-g3.1.0). All provided executables for Chex 3 GZD also works (including the LZDoom-based chex3gzd-xp branch since I backported necessary features from LZDoom 3.88b to 3.87c).
+
+[The bug was briefly explored](https://forum.zdoom.org/viewtopic.php?f=46&t=67843&start=360#p1204983), but no conclusion or explanation for this phenomenon was reached. chex3gzd.ipk3's A quick fix for this bug would be to move CREDIT and HELP1 from their current location in game_widescreen_gfx.pk3 to duplicates in "filter/chex.chex1" and "filter/chex.chex3". However, a deeper dive into why GZDoom behaves like this and doesn't allow replacements for the generic Chex directory would be a more constructive investigation.
+
+The short answer is that if WidePix worked correctly and "LoadWidescreen" wasn't necessary, GZDoom g4.4.0 would be the benchmark; and if widescreen graphics support wasn't needed at all, g3.8.0 would be the benchmark (g3.0.0-3.1.0 would work, but have a lighting effects rendering bug).
 
 ## Why fork both LZDoom and GZDoom if GZDoom g4.8.0 can already play the Smacker videos from the Chex Quest CD?
 
@@ -106,6 +108,8 @@ This is due to a quirk of the renderer timer. Ideally, this would not be necessa
 The problem is the end movie needs to be called after single player completions of E1M5, and for whatever reason the renderer timer runs PAGEDEFS at a slightly slower speed if it's called from within a level rather than a gameplay-exiting event like F7. This causes the audio and video to go out of sync, necessitating 'speeding up' the end video animation sequence by decreasing the number of tics each frame runs for. Thus the need to have a version of D_StartTitle in the code that calls a specific PAGEDEFS page (in this case, one defined by a new PAGEDEFS property added by me, "setendpage"), a new one called specifically by the level ending event and not just any gameplay ending event (the generic gameplay ending page is now just the title screen).
 
 A side benefit of this is it allows E1M5 exits to call the end video, while F7 calls the generic video wipe (or none if that's what users have set) to title start.
+
+# Licensing and Naming
 
 ## Can I fork and use Chex 3 GZD for a project of mine?
 
