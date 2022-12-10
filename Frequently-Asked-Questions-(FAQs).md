@@ -57,7 +57,7 @@ The end result of this bug is that, since I can't _replace_ those two widescreen
 
 [The bug was briefly explored](https://forum.zdoom.org/viewtopic.php?f=46&t=67843&start=360#p1204983), but no conclusion or explanation for this phenomenon was reached. A quick fix for this bug would be to move CREDIT and HELP1 from their current location in game_widescreen_gfx.pk3 to duplicates in "filter/chex.chex1" and "filter/chex.chex3". However, a deeper dive into why GZDoom behaves like this and doesn't allow replacements for the generic Chex directory would be a more constructive investigation.
 
-The short answer is that if WidePix worked correctly and "LoadWidescreen" wasn't necessary, GZDoom g4.4.0 would be the benchmark; and if widescreen graphics support wasn't needed at all, g3.8.0 would be the benchmark (g3.0.0-3.1.0 would work, but have a lighting effects rendering bug).
+The short answer is that if WidePix worked correctly and "LoadWidescreen" wasn't necessary, GZDoom g4.4.0 would be the benchmark; and if widescreen graphics support wasn't needed at all, g3.8.0 would be the benchmark (g3.0.0-3.1.0 would work, but have a lighting effects rendering bug). If I didn't need to use a deliberately glitchy "dbigfont" lump (see [below](#theres-a-blank-dbigfont-lump-in-the-filter-folder-of-chex3gzdipk3-is-this-an-oversight)), there wouldn't be any restriction at all on what GZDoom version to use as long as it was 1.7.0 or alter.
 
 ## Why fork both LZDoom and GZDoom if GZDoom g4.8.0 can already play the Smacker videos from the Chex Quest CD?
 
