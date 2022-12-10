@@ -53,7 +53,7 @@ Maybe! You'll never know until you try. That version is also helpful for 64-bit 
 * Computers with an OpenGL version of less than 3.3 (chex3gzd will tell you if this is the reason)
 * Any 32-bit computer
 * Mac OS X 10.9 (Mavericks) to 10.11 (El Capitan)
-* Possibly older Linux OSs (it's hard to pin down numbers since the bottle neck is what versions of certain libs you can install)
+* Possibly older Linux OSs (it's hard to pin down numbers since the bottleneck is what versions of certain libs you can install)
 
 ## Why fork both LZDoom and GZDoom if GZDoom g4.8.0 can already play the Smacker videos from the Chex Quest CD?
 
