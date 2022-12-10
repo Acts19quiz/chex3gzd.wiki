@@ -17,6 +17,6 @@
 <tr><td>cq3gldef.pk3</td><td>?</td><td>?</td><td>?</td><td>Contains both dynamic light as well as brightmap definitions made specially for chex3gzd.ipk3. May work with chex.wad and chex3.wad, but with potential misalignment due to improvements in certain chex3gzd.ipk3 sprites.</td></tr>
 <tr><td>cq3help.pk3</td><td>?</td><td>?</td><td>?</td><td>Only meant to be autoloaded with chex3gzd!</td></tr>
 <tr><td>cq3skins.wad</td><td>?</td><td>?</td><td>?</td><td>Additional player skins for chex3gzd.ipk3 and chex3odx.wad. Will work with other Chex IWADs, but skins won't be colour-matched with regular PLAY sprites.</td></tr>
-<tr><td>cq3mpg.pk3</td><td>?</td><td>?</td><td>?</td><td>Contains the original Chex Quest videos in SMK format. Can be loaded with Chex 3 GZD (chex3gzd) or versions of GZDoom including and past g4.8.0.</td></tr>
+<tr><td>cq3smk.pk3</td><td>?</td><td>?</td><td>?</td><td>Contains the original Chex Quest videos in SMK format. Can be loaded with Chex 3 GZD (chex3gzd) or versions of GZDoom including and past g4.8.0.</td></tr>
 <tr><td>cq3smk-xp.pk3</td><td>?</td><td>?</td><td>?</td><td>Contains the original Chex Quest videos in SMK format. Only meant to be autoloaded with chex3gzd-xp!</td></tr>
 </table>
