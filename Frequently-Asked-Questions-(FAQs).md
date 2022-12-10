@@ -45,6 +45,16 @@ To prevent this from happening, either use [ZDL](https://zdoom.org/wiki/ZDL) to 
 
 You likely downloaded the primary version of Chex 3 GZD. You need to download the Windows XP/32-bit version, a.k.a. the chex3gzd-xp branch. The application should be "chex3gzd-xp.exe".
 
+## I don't have Windows XP or a 32-bit computer, but I still can't run the standard version of Chex 3 GZD. Will the Windows XP branch (chex3gzd-xp) still work?
+
+Maybe! You'll never know until you try. That version is also helpful for 64-bit computers, including non-Windows ones, that have trouble with modern GZDoom's surprisingly-high system requirements if you're expecting 'engine to run that old game from the 90s'. chex3gzd-xp is helpful in these situations:
+
+* Windows XP
+* Computers with an OpenGL version of less than 3.3 (chex3gzd will tell you if this is the reason)
+* Any 32-bit computer
+* Mac OS X 10.9 (Mavericks) to 10.11 (El Capitan)
+* Possibly older Linux OSs (it's hard to pin down numbers since the bottle neck is what versions of certain libs you can install)
+
 ## Why fork both LZDoom and GZDoom if GZDoom g4.8.0 can already play the Smacker videos from the Chex Quest CD?
 
 This has to do with the gestation of Chex Quest 3 v2.0. When Chex Quest HD was still being hyped, an updated Chex Quest 3 that had integrated movie playback while playing the game was explored. At that time, GZDoom still couldn't play videos, the last time ZDoom could was way back when in the 2.2 days. Even then, the video playback was broken and only worked on Windows, leaving Linux and Mac OS X users out. The feature was discarded due to being broken, a lack of updates to it, and a lack of demand. With no reason to assume it would be re-instated and no way to know GZDoom would add the feature back only a couple of years later, I began exploring ways to make a custom version of ZDoom/GZDoom that could have this integrated movie playback.
