@@ -115,7 +115,7 @@ A side benefit of this is it allows E1M5 exits to call the end video, while F7 c
 
 Chex 3 GZD inherits the GPL v3 of GZDoom, so you're free to fork and incorporate its code into your own project if desired, including commercial use (with some extra steps, like not using zd_extra.pk3 or game_support.pk3, and you should probably use your own program icons).
 
-The data files (files with .ipk3, .pk3, and .wad extension), though, are a different matter. There are many different authors who contributed to them, and Chex is also a General Mills brand and trademark. You may not use or sale those for commercial use. If you just want to modify the data files for your own use or mod, you should be good to do that. See [Creative Commons — Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/) for details.
+The data files (files with .ipk3, .pk3, and .wad extension), though, are a different matter. There are many different authors who contributed to them, and Chex is also a General Mills brand and trademark. You may not use or sale those for commercial use. You should also rename anything related to "Chex" since it's not suitable to use commercially. If you just want to modify the data files for your own use or mod, you should be good to do that. See [Creative Commons — Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/) for details.
 
 ## Wait, is this named Chex Quest 3 or Chex 3 GZD?
 
