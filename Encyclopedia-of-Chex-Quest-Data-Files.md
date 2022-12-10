@@ -9,12 +9,14 @@
 <td>chex3.wad</td><td>9,348,448 bytes</td><td>Tuesday, ‎January ‎16, ‎2001</td><td>a6a5bf06</td><td>The original fan-made "stolen" Chex Quest 3 that took maps and assets from several prominent mods.</td></tr>
 <tr><td>chex3.wad</td><td>18,458,493 bytes</td><td>Wednesday, ‎November ‎12, ‎2008</td><td>84a6c172</td><td>The official Chex Quest 3, Version 1.1 (<a href="http://www.chexquest.org/index.php?topic=1820.0">initial Version 1.0 release</a>, <a href="http://www.chexquest.org/index.php?topic=1820.msg49600#msg49600">Version 1.1 posted on November 12, 2008</a>, <a href="http://www.chexquest.org/index.php?topic=1820.msg78560#msg78560">Version 1.2</a>).</td></tr>
 <tr><td>chex3.wad</td><td>19,191,031 bytes</td><td>Wednesday, ‎June ‎24, ‎2009</td><td>34aa2168</td><td>Chex Quest 3, Version 1.4</td></tr>
-<tr><td>chex3gzd.exe</td><td>?</td><td>?</td><td>?</td><td>The 32-bit Windows front end for Version 2.x of Chex Quest 3, a modified version of LZDoom 3.87c.</td></tr>
+<tr><td>chex3gzd.exe</td><td>?</td><td>?</td><td>?</td><td>The Windows front end for Version 2.x of Chex Quest 3, a modified version of GZDoom g4.10.0. This is the primary branch.</td></tr>
+<tr><td>chex3gzd-xp.exe</td><td>?</td><td>?</td><td>?</td><td>The 32-bit Windows front end for Version 2.x of Chex Quest 3, a modified version of LZDoom 3.87c. This is the chex3gzd-xp branch.</td></tr>
+<tr><td>chex3gzd-xp.exe</td><td>?</td><td>?</td><td>?</td><td>The 64-bit Windows front end for Version 2.x of Chex Quest 3, a modified version of LZDoom 3.87c. This is the chex3gzd-xp branch.</td></tr>
 <tr><td>chex3gzd.ipk3</td><td>?</td><td>?</td><td>?</td><td>Chex Quest 3, v2.0</td></tr>
 <td>chex3odx.wad</td><td>?</td><td>?</td><td>?</td><td>?</td></tr>
 <tr><td>cq3gldef.pk3</td><td>?</td><td>?</td><td>?</td><td>Contains both dynamic light as well as brightmap definitions made specially for chex3gzd.ipk3. May work with chex.wad and chex3.wad, but with potential misalignment due to improvements in certain chex3gzd.ipk3 sprites.</td></tr>
 <tr><td>cq3help.pk3</td><td>?</td><td>?</td><td>?</td><td>Only meant to be autoloaded with chex3gzd!</td></tr>
 <tr><td>cq3skins.wad</td><td>?</td><td>?</td><td>?</td><td>Additional player skins for chex3gzd.ipk3 and chex3odx.wad. Will work with other Chex IWADs, but skins won't be colour-matched with regular PLAY sprites.</td></tr>
-<tr><td>cq3mpg.pk3</td><td>?</td><td>?</td><td>?</td><td>Contains the original Chex Quest videos in MPG format. Only meant to be autoloaded with chex3gzd!</td></tr>
-<tr><td>cq3smk.pk3</td><td>?</td><td>?</td><td>?</td><td>Contains the original Chex Quest videos in SMK format. Only meant to be autoloaded with chex3gzd!</td></tr>
+<tr><td>cq3mpg.pk3</td><td>?</td><td>?</td><td>?</td><td>Contains the original Chex Quest videos in SMK format. Can be loaded with Chex 3 GZD (chex3gzd) or versions of GZDoom including and past g4.8.0.</td></tr>
+<tr><td>cq3smk-xp.pk3</td><td>?</td><td>?</td><td>?</td><td>Contains the original Chex Quest videos in SMK format. Only meant to be autoloaded with chex3gzd-xp!</td></tr>
 </table>
