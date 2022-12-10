@@ -81,7 +81,7 @@ For compatibility across as many systems as possible, again I defer to the newes
 
 ## There's a blank "dbigfont" lump in the filter folder of chex3gzd.ipk3. Is this an oversight?
 
-No. It's very much deliberate! Most oddities like this found within Chex Quest 3 v2 have an esoteric reasoning behind its inclusion and/or necessity—like this one. In this case, it's me duct taping a hole between GZDoom and Zandronum compatibility introduced by changes GZDoom made and features it removed.
+No. It's very much deliberate! Most oddities like this found within Chex Quest 3 v2 have an esoteric reasoning behind their inclusion and/or necessity—like this one. In this case, it's me duct taping a hole between GZDoom and Zandronum compatibility introduced by changes GZDoom made and features it removed.
 
 Between version g3.7.2 and g3.8.0 of GZDoom, it changed the way large custom fonts are handled. In g3.7.2, a binary "dbigfont" lump was used, which was created with an old tool called "[imagetool](https://zdoom.org/wiki/ImageTool)". It's simple to work with, but limited to a few select characters. g3.8.0 introduced Unicode font support, where instead of a single binary lump, each individual font character was read from a lump whose name is that character's Unicode hexadecimal number. E.g., "@" is "003B.lmp". This also expands the character set to the entire Unicode set. This is very important for supporting specialized characters in other languages, including non-Latin-based ones. I consider this important for Chex Quest 3.
 
