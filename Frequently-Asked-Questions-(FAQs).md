@@ -91,7 +91,7 @@ Here we get to the removed features part of this. GZDoom g3.8.0 introduced a ver
 
 Now we need a workaround since these useful-to-IWAD-creator tools were removed from GZDoom's tool drawer. We already know if GZDoom encounters a "dbigfont" lump, it will load it and immediatley stop looking for Unicode lumps. **_However_**, if we deliberately feed it a buggy "dbigfont", it will consider it glitched and resume looking for substitutes: our Unicode lumps. **_And_**, if we use IWADINFO to filter it so only engines that support IWADINFO read it, we prevent ZDoom, Zandronum, etc. from loading our bugged "dbigfont" so they only load the good one in the base of chex3gzd.ipk3.
 
-This isn't ideal by any means. If Zandronum ever introduces IWADINFO support without Unicode font graphic support, we're in trouble. There are definitely better ways to handle this (i.e., "NoBigFont" and "DeleteLumps"), but since we no longer have access to these tools, this is the best we can do for now.
+This isn't ideal by any means. If Zandronum ever introduces IWADINFO support without Unicode font graphic support, we're in trouble. There are definitely better ways to handle this (i.e., "NoBigFont" and "DeleteLumps"), but since we no longer have access to those tools, this is the best we can do for now.
 
 Other oddities like this one can be attributed to these things:
 
