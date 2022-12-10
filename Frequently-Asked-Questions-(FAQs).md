@@ -1,3 +1,5 @@
+# Technical help
+
 ## The display doesn't look smooth and interpolated like in the trailer video! How can I get it to look like that?
 
 First, you need to make sure you're using OpenGL rendering. You can do that either by selecting that option after starting chex3gzd.exe, or by going into the in-game menu, selecting OPTIONS>CHANGE RENDERING OUTPUT>HARDWARE ACCELERATION, then selecting OPENGL-ACCELERATED. You'll need to restart Chex Quest 3 for this change to take effect. Keep in mind that if your computer is ancient or doesn't support OpenGL version 3.3 (the primary release) or OpenGL version 2.0 (the Windows XP/32-bit release, a.k.a. the chex3gzd-xp branch), this will fail, and you'll be forced back to the SOFTWARE RENDERER.
