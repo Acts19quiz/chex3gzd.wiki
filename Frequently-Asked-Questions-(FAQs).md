@@ -91,4 +91,4 @@ A side benefit of this is it allows E1M5 exits to call the end video, while F7 c
 
 ## Wait, is this named Chex Quest 3 or Chex 3 GZD?
 
-Chex Quest 3 refers both to the game as a whole as well as the core IWAD. Chex 3 GZD is the name specifically for the engine (chex3gzd.exe).
+Chex Quest 3 refers both to the game as a whole as well as the core IWAD. Chex 3 GZD is the name specifically for the engine (chex3gzd.exe and chex3gzd-xp.exe).
