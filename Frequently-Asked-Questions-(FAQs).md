@@ -46,10 +46,11 @@ Maybe! You'll never know until you try. That version is also helpful for 64-bit 
 ## What's compatible between the Windows XP branch (chex3gzd-xp) and the main branch (chex3gzd)?
 
 * The Chex Quest game files, of course, including Chex Quest 1 (chex.wad), Chex Quest 2 (CHEX2.WAD), Chex Quest 3 v1 (chex3.wad), Chex Quest 3 v2 (chex3gzd.ipk3), and most other game files like the extra skins (cq3skins.wad).
-* DEMOs [recorded](https://zdoom.org/wiki/Command_line_parameters#Loading_options) from one to the other are _currently_ cross-compatible, though [https://zdoom.org/wiki/Demo](this can't be guaranteed in the future) if the main branch develops beyond its current version.
+* DEMOs [recorded](https://zdoom.org/wiki/Command_line_parameters#Loading_options) from one to the other are _currently_ cross-compatible, though [this can't be guaranteed in the future](https://zdoom.org/wiki/Demo) if the main branch develops beyond its current version.
 
 What _isn't_ compatible between the two:
 
+* Save data, i.e. auto##.zds and save##.zds.
 * The movie files, cq3smk.pk3 and cq3smk-xp.pk3. Those are exclusively for main/chex3gzd and chex3gzd-xp, respectively.
 
 # More-detailed Questions and Answers
