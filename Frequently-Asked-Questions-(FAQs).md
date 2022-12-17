@@ -43,7 +43,7 @@ Maybe! You'll never know until you try. That version is also helpful for 64-bit 
 * Mac OS X 10.9 (Mavericks) to 10.11 (El Capitan)
 * Possibly older Linux OSs (it's hard to pin down numbers since the bottleneck is what versions of certain libs you can install)
 
-While it _is_ the XP/32-bit branch in that the mainline GZDoom branch has no 32-bit support, 64-bit builds of the XP/32-bit branch are also available for those situations where it can help on older and less-power 64-bit PCs. It's called the 32-bit branch because it's the only way to get a 32-bit version of Chex 3 GZD, and XP support is 32-bit only.
+While it _is_ the XP/32-bit branch in that the mainline GZDoom branch has no 32-bit support, 64-bit builds of the XP/32-bit branch are also available for those situations where it can help on older and less-power 64-bit PCs. It's called the 32-bit branch because it's the only way to get a 32-bit version of Chex 3 GZD, and Windows XP support is 32-bit only.
 
 ## What's compatible between the Windows XP branch (chex3gzd-xp) and the main branch (chex3gzd)?
 
