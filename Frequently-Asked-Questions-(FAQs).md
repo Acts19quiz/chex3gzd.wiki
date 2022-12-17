@@ -49,7 +49,7 @@ While it _is_ the XP/32-bit branch in that the mainline GZDoom branch has no 32-
 
 * The Chex Quest game files, of course, including Chex Quest 1 (chex.wad), Chex Quest 2 (CHEX2.WAD), Chex Quest 3 v1 (chex3.wad), Chex Quest 3 v2 (chex3gzd.ipk3), and most other game files like the extra skins (cq3skins.wad).
 * DEMOs [recorded](https://zdoom.org/wiki/Command_line_parameters#Loading_options) from one to the other are _currently_ cross-compatible, though [this can't be guaranteed in the future](https://zdoom.org/wiki/Demo) if the main branch develops beyond its current version.
-* To an extent, user configuration files ("chex3gzd-xp-[name].ini") from the XP/32-bit branch (chex3gzd-xp) can be imported to the main branch, though you'll have to rename the file to "chex3gzd.ini" and place it where GZDoom typically looks for INI files (on Windows, "%USERPROFILE%\Saved Games\Chex(TM) Quest 3"; on Mac, "~/Library/Preferences"; on Linux, "~/.config/chex3gzd").
+* To an extent, user configuration files ("chex3gzd-xp-[name].ini") from the XP/32-bit branch (chex3gzd-xp) can be imported to the main branch, though you'll have to rename the file to "chex3gzd.ini" and place it where GZDoom typically looks for INI files (on Windows, "%USERPROFILE%\Saved Games\Chex(TM) Quest 3"; on Mac, "\~/Library/Preferences/"; on Linux, "\~/.config/chex3gzd/").
 
 What _isn't_ compatible between the two:
 
