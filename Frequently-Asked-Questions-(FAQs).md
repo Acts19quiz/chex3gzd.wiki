@@ -17,7 +17,7 @@ You don't have to use the included engine (chex3gzd.exe) if you don't want to. T
 * [Q-Zandronum](https://qzandronum.com/)
 * [QZDoom](https://zdoom.org/files/qzdoom/bin/) (**_maximum_** version 2.0.0)
 * [LZDoom](https://github.com/drfrag666/gzdoom/releases/tag/3.88b) (3.88b)
-* [GZDoom](https://zdoom.org/downloads) (1.7.0 is the minimum version that will run chex3gzd.ipk3, but the dynamic lights won't render correctly on 3D sectors up through g2.2.0. g2.3.0 though g2.4.0 is the sweet spot for older GZDoom. g3.0.0 through g3.3.2 is actually worse than g2.2.0 and below due to all dynamic lights being rendered the wrong size. g4.8.0 or later should be fine, provided your computer can run it.)
+* [GZDoom](https://zdoom.org/downloads) (1.7.0 is the minimum version that will run chex3gzd.ipk3, but the dynamic lights won't render correctly on 3D sectors up through g2.2.0. g2.3.0 though g2.4.0 is the sweet spot for older GZDoom. g3.0.0 through g3.3.2 is actually worse than g2.2.0 and below due to all dynamic lights being rendered the wrong size. g3.2.0 through g4.7.1 are incompatible. g4.8.0 or later should be fine, provided your computer can run it.)
 
 ## Help! chex3gzd.ipk3 acts like DOOM when I play with Zandronum, Flemoids drop ammo, etc.
 
