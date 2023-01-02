@@ -33,6 +33,9 @@
 \src\common\rendering\gl_load\gl_interface.cpp (GZDoom only)
 >Make the Unsupported OpenGL Version launch error more helpful (Chex 3 GZD's user-base isn't currently active GZDoom users).
 
+\src\common\rendering\hwrenderer\data\hw_cvars.cpp (GZDoom only)
+>Change the default "Texture Filter mode" (CVAR "gl_texture_filter") from the GZDoom default of "Trilinear" to the superior "None" option that most casual players would select if they were aware of it—and often do as soon as they are. ^_-
+
 \src\playsim\p_mobj.cpp (LZDoom is \src\p_mobj.cpp)
 >Make the Flem Mine do "Flem"-type damage so they don't harm other Flemoids when attacking. Still strange that slam damage type or behavior can't be modified outside of this EXE edit (besides using ZScript).
 
