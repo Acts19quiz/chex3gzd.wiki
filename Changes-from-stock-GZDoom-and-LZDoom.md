@@ -89,7 +89,7 @@
 \src\textures\textures.h
 >Defines the "resetanimations" PAGEDEFS command.
 
-## New GEC files
+## New GEC files (LZDoom only)
 \src\pagedefs.cpp
 >Additional "EndPage/setendpage" function added.<br/><br/>Minor changes to fall in line with LZDoom 3.87 coding.<br/><br/>fixed_t references changed to double to fix 64-bit builds.
 
