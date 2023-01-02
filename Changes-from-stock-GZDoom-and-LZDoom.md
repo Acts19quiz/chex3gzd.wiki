@@ -64,7 +64,7 @@
 \src\intermission\intermission.cpp
 >Runs END movie/D_19StartTitle during Intermission.
 
-## GEC source edits
+## GEC source edits (LZDoom only)
 \src\d_main.cpp
 >Provides [GEC] PAGEDEFS actions to core engine actions (including D_19StartTitle).
 
