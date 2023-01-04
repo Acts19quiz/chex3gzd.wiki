@@ -89,6 +89,8 @@ Standard ZDoom practice has been to maintain support for older systems only for 
 
 The release of GZDoom g4.8.0 changed that. Featuring a modernized video player ([GEC] Master Edition was forked from GZDoom 1.9.1), it became an obvious choice. However, since the work was already put into the customized movie-playing version of LZDoom, I couldn't let it go to waste. So the decision was made to rebrand it as a special branch of Chex 3 GZD made specifically for older computers. Specifically, Windows XP, Mac OS X 10.9 Mavericks (the main branch needs at least OS X 10.12 Sierra), and any other 32-bit computers, including Linux. It's also helpful for computers with really old hardware, like OpenGL 2 or even no OpenGL at all.
 
+Besides all of this is the fact that Chex Quest 3 needed a renovation anyway, with various bugs, issues, and breakages caused by ZDoom/GZDoom updates.
+
 ## What issues are there stemming from this change using GZDoom g4.8.0 (and later)?
 
 To maintain potential commercial viability, it was deemed that a GPL v3 source port would be needed. That eliminated original ZDoom, and any GZDoom older than g3.0.0. Furthermore, versions between g3.0.0 and g3.3.2 have a bad glitch in the dynamic light generation that causes them to appear inordinately small. g3.4.0 or later would be required (LZDoom is forked from GZDoom g3.3.2, but fixes the dynamic lights issue).
