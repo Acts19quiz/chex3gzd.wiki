@@ -15,7 +15,9 @@ You don't have to use the included engine (chex3gzd.exe) if you don't want to. T
 * [ZDoom](https://zdoom.org/downloads) (minimum version 2.7.0)
 * [Zandronum](https://zandronum.com/) (minimum version 3.0)
 * [Q-Zandronum](https://qzandronum.com/)
-* [QZDoom](https://zdoom.org/files/qzdoom/bin/) (**_maximum_** version 2.0.0)
+* QZDoom
+  * [2.0.0](https://zdoom.org/files/qzdoom/bin/) is the **_maximum_** version for the older regular releases.
+  * [g4.5pre-959](https://devbuilds.drdteam.org/qzdoom/) or later is required for the modern test releases.
 * [LZDoom](https://github.com/drfrag666/gzdoom/releases/tag/3.88b) (3.88b)
 * [GZDoom](https://zdoom.org/downloads)
   * 1.7.0 is the minimum version that will run chex3gzd.ipk3, but the dynamic lights won't render correctly on 3D sectors up through g2.2.0.
