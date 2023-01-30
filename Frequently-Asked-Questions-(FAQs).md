@@ -13,8 +13,6 @@ Optionally, you can also go to OPTIONS>DISPLAY OPTIONS>OPENGL RENDERER, and set 
 You don't have to use the included engine (chex3gzd.exe) if you don't want to. Though the expanded help (F1), videos, and teaser demos won't work, there are alternate engines you can download separately and play Chex Quest 3 v2.x (chex3gzd.ipk3) with (this is also not an exhaustive list):
 
 * [ZDoom](https://zdoom.org/downloads) (minimum version 2.7.0)
-* [Zandronum](https://zandronum.com/) (minimum version 3.0)
-* [Q-Zandronum](https://qzandronum.com/)
 * [LZDoom](https://github.com/drfrag666/gzdoom/releases/tag/3.88b) (3.88b)
 * [GZDoom](https://zdoom.org/downloads)
   * 1.7.0 is the minimum version that will run chex3gzd.ipk3, but the dynamic lights won't render correctly on 3D sectors up through g2.2.0.
@@ -22,6 +20,8 @@ You don't have to use the included engine (chex3gzd.exe) if you don't want to. T
   * Any versions after g3.1.0 but before g4.8.0 are incompatible.
     * Also, g3.0.0 through g3.3.2 is actually worse than g2.2.0 and below due to all dynamic lights being rendered the wrong size.
   * g4.8.0 and later should be fine, provided your computer can run it.
+* [Zandronum](https://zandronum.com/) (minimum version 3.0)
+* [Q-Zandronum](https://qzandronum.com/)
 * QZDoom (not a recommended user engine since it is mostly experimental developer tests)
   * [2.0.0](https://zdoom.org/files/qzdoom/bin/) is the **_maximum_** version for the older regular releases.
   * [g4.5pre-959](https://devbuilds.drdteam.org/qzdoom/) or later is required for the modern test releases.
