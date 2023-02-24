@@ -24,7 +24,7 @@ The image looks clean and sharp.
 
 ![Texture_Filter_Trilinear_High_Quality_Off](https://user-images.githubusercontent.com/63941237/215593129-fe4bb6f5-d8f0-457e-b97c-b72bc994521d.png)
 
-TEXTURE FILTER set to TRILINEAR with no high-quality scaling. The idea behind a Bilinear or Trilinear filter is to smooth out jagged pixel edges to make it look less blocky. The problem is, by itself, it doesn't do a good job of it. Look at the diagonal door beam in the lower-right corner. You can still clearly see the individual pixels. All the filter by itself accomplishes is making things look blurry and foggy, arguably worse than no filtering at all.
+TEXTURE FILTER set to TRILINEAR with no high-quality scaling. The idea behind a Bilinear or Trilinear filter is to smooth out jagged pixel edges to make it look less blocky. The problem is, by itself, it doesn't do a good job of it. Look at the diagonal door beam in the lower-right corner. You can still distinctly see the individual pixels. All the filter by itself accomplishes is making things look blurry and foggy, arguably worse than no filtering at all.
 
 ![Texture_Filter_None_High_Quality_xBRZ](https://user-images.githubusercontent.com/63941237/215593256-732affc3-8010-4143-8271-1bce6150cfb1.png)
 
@@ -32,7 +32,7 @@ Texture Filtering is still off, but the high-quality resize scaler is on. The pi
 
 ![Texture_Filter_Trilinear_High_Quality_xBRZ](https://user-images.githubusercontent.com/63941237/215593293-bc5d7463-05b4-44c9-a220-f64963cb6383.png)
 
-Now the Trilinear filter is used in conjunction with the high-quality scalers. It's a tad blurrier than TEXTURE FILTER turned off, but it's _**significantly**_ less smeared than TEXTURE FILTER set to TRILINEAR without any high-quality scaling options. Comparing to the third screenshot, you can see that it now accomplishes its intended function of smoothing out jagged pixel edges without making things blurry.
+Now the Trilinear filter is used in conjunction with the high-quality scalers. It's a tad blurrier than TEXTURE FILTER turned off, but it's _**significantly**_ less smeared than TEXTURE FILTER set to TRILINEAR without any high-quality scaling options. Comparing to the third screenshot, you can see that it now accomplishes its intended function of smoothing out jagged pixel edges without making things _too_ blurry.
 
 The only caveat with this is that it will markedly increase video memory usage, so if you have a slower computer, this might make Chex 3 GZD run slower than desired. Also note that none of this works with Odamex, ZDaemom, or other similar source ports in case you're playing Chex Quest with them.
 
