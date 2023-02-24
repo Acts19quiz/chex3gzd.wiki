@@ -14,7 +14,7 @@ By itself, group testing has found that many players find that it blurs things m
 
 The problem comes from the fact that the TRILINEAR (and LINEAR and BILINEAR) texture filters by themselves just blur and smear the display more than do anything constructive. So we need to tweak the display options some more to get some use out of TEXTURE FILTER.
 
-Change the HIGH QUALITY RESIZE MODE from OFF to one of the other options. xBRZ seems to provide the best results. Then change the HIGH QUALITY RESIZE MULTIPLIER from OFF to a number. Anything larger than 4x seems to provide diminishing returns (though smaller resolutions do benefit from it). If you're using Zandronum, the HIGH QUALITY RESIZE MODE equivalent is HQ4x, then you switch RESIZE TEXTURES to ON.
+Change the HIGH QUALITY RESIZE MODE from OFF to one of the other options. xBRZ seems to provide the best results. Then change the HIGH QUALITY RESIZE MULTIPLIER from OFF to a number. Anything larger than 4x seems to provide diminishing returns (though smaller resolutions do benefit from it). If you're using Zandronum, the HIGH QUALITY RESIZE MODE equivalent is Scale4x, then you switch RESIZE TEXTURES to ON.
 
 Here are some comparisons:
 
