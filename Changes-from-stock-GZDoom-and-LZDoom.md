@@ -40,7 +40,7 @@
 >Make the Flem Mine do "Flem"-type damage so they don't harm other Flemoids when attacking. Still strange that slam damage type or behavior can't be modified outside of this EXE edit (besides using ZScript).
 
 \src\posix\zdoom.xpm<br/>\src\posix\osx\zdoom.icns<br/>\src\r_data\sprites.cpp
->Change the name of the default skin from "Base" to "Corn Chex(TM)".
+>Change the name of the default skin from "Base" to "CornChex(TM)".
 
 \src\win32\deadguy.bmp<br/>\src\win32\icon1.ico<br/>\src\win32\zdoom.rc
 >Change the file description of the Windows EXE and IWAD loader, and DOOM references in the Windows crash box..
