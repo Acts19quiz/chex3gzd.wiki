@@ -40,7 +40,7 @@ The only caveat with this is that it will markedly increase video memory usage, 
 
 You don't have to use the included engine (chex3gzd.exe) if you don't want to. Though the expanded help (F1), videos, and teaser demos won't work, there are alternate engines you can download separately and play Chex Quest 3 v2.x (chex3gzd.ipk3) with (this is also not an exhaustive list):
 
-* [ZDoom](https://zdoom.org/downloads) (minimum version 2.7.0)
+* [ZDoom](https://zdoom.org/downloads) (minimum version 2.8.0)
 * [LZDoom](https://github.com/drfrag666/gzdoom/releases/tag/3.88b) (3.88b)
 * [GZDoom](https://zdoom.org/downloads)
   * 1.7.0 is the minimum version that will run chex3gzd.ipk3, but the dynamic lights won't render correctly on 3D sectors up through g2.2.0.
@@ -129,7 +129,7 @@ Another cause for hesitation using g3.7.0 (or later) is a still-unexplained glit
 
 The crashes only occur on certain older and/or weaker hardware, like integrated graphics chips otherwise compatible with OpenGL 2.x. High-power discrete graphics cards running OpenGL 4.x seem unaffected. Postmortem console debugging has suggested some sort of fault loading DECORATE objects unique to those maps, specifically the E3M2 PropModelRocket and E3M4 pine tree (PropStalagtite). There's nothing in the DECORATE of those objects unique compared to others, so why they would fail to load properly is a mystery.
 
-For compatibility across as many systems as possible, again I defer to the newest working version. No features unique to g3.7.0 and later are used for Chex Quest 3 v2.0's level or character design (and the few features used for programming reasons are backported to Chex 3 GZD). In fact, while it uses advanced GZDoom features like dynamic lighting, they're not required, and it will work on anything as old as classic ZDoom 2.7.0 and Zandronum 3.0.
+For compatibility across as many systems as possible, again I defer to the newest working version. No features unique to g3.7.0 and later are used for Chex Quest 3 v2.0's level or character design (and the few features used for programming reasons are backported to Chex 3 GZD). In fact, while it uses advanced GZDoom features like dynamic lighting, they're not required, and it will work on anything as old as classic ZDoom 2.8.0 and Zandronum 3.0.
 
 ## There's a blank "dbigfont" lump in the filter folder of chex3gzd.ipk3. Is this an oversight?
 
