@@ -150,7 +150,8 @@ Other oddities like this one can be attributed to these things:
 * Trying to maintain cross-compatibility between modern GZDoom and older ZDoom/GZDoom/LZDoom/Zandronum
 * Correcting an oversight with the original Chex Quest 3
 * Correcting an oversight with the way GZDoom interprets Chex Quest things
-* Removed GZDoom features (e.g., "NoBigFont")
+* Removed GZDoom features
+  * "NoBigFont" was replaced by the superior "DeleteLumps" keyword. However, it wasn't merely deprecated, but removed entirely. Both could have been kept as is the case with most improved GZDoom functions and deprecating. The end result is that LZDoom never picked up "NoBigFont" because it was already removed from the upstream GZDoom by the time it was created, yet it never got "DeleteLumps" backported. LZDoom having either of those functions would have solved the "dbigfont" issue.
 * GZDoom bugs
 
 ## I just looked deep into the code of the chex3gzd-xp branch ("chex3gzd_3.87c") and saw a duplicate D_StartTitle call named D_19StartTitle. Why do that?
