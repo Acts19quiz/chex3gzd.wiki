@@ -36,6 +36,11 @@ Now the Trilinear filter is used in conjunction with the high-quality scalers. I
 
 The only caveat with this is that it will markedly increase video memory usage, so if you have a slower computer, this might make Chex 3 GZD run slower than desired. Also note that none of this works with Odamex, ZDaemom, or other similar source ports in case you're playing Chex Quest with them.
 
+Finally, do observe that while the high-quality scalers enables the Trilinear filter or another Texture Filter to smooth out jagged edges while not being _too_ blurry, no amount of upscaling (including 6x) will be able to remove all of the smears and blurs, particularly from highly-detailed objects viewed from afar. Note the corridor to the door at the screen's centre. The wall under the watchtower also got a bad angle.
+
+![Trilinear distance](https://github.com/Acts19quiz/chex3gzd/assets/63941237/e356b0b5-d8ba-4234-8735-b115b18fa3cb)
+![None distance](https://github.com/Acts19quiz/chex3gzd/assets/63941237/1b4f9377-a19d-44fa-b5e1-ca2704569c1c)
+
 ## What other DOOM source ports can I use besides chex3gzd.exe?
 
 You don't have to use the included engine (chex3gzd.exe) if you don't want to. Though the expanded help (F1), videos, and teaser demos won't work, there are alternate engines you can download separately and play Chex Quest 3 v2.x (chex3gzd.ipk3) with (this is also not an exhaustive list):
