@@ -2,7 +2,7 @@
 
 ## The display doesn't look smooth and interpolated like in the trailer video! How can I get it to look like that?
 
-First, you need to make sure you're using OpenGL rendering. You can do that either by selecting that option after starting chex3gzd.exe, or by going into the in-game menu, selecting OPTIONS>CHANGE RENDERING OUTPUT>HARDWARE ACCELERATION, then selecting OPENGL-ACCELERATED. You'll need to restart Chex Quest 3 for this change to take effect. Keep in mind that if your computer is ancient or doesn't support OpenGL version 3.3 (the primary release) or OpenGL version 2.0 (the Windows XP/32-bit release, a.k.a. the chex3gzd-xp branch), this will fail, and you'll be forced back to the SOFTWARE RENDERER.
+First, you need to make sure you're using OpenGL rendering. You can do that either by selecting that option after starting chex3gzd.exe, or by going into the in-game menu, selecting OPTIONS>CHANGE RENDERING OUTPUT>HARDWARE ACCELERATION, then selecting OPENGL-ACCELERATED or Vulkan. You'll need to restart Chex Quest 3 for this change to take effect. Keep in mind that if your computer is ancient or doesn't support OpenGL version 3.3 (the primary release) or OpenGL version 2.0 (the Windows XP/32-bit release, a.k.a. the chex3gzd-xp branch), this will fail, and you'll be forced back to the SOFTWARE RENDERER.
 
 After restarting Chex Quest 3, go to OPTIONS>DISPLAY OPTIONS>OPENGL RENDERER>TEXTURE OPTIONS (on the primary GZDoom branch, it's just the first two steps), and set TEXTURE FILTER MODE to TRILINEAR (or NONE if you're trying to remove the blur and make the pixels sharper, cleaner and clearer!).
 
@@ -14,7 +14,7 @@ By itself, group testing has found that many players find that it blurs things m
 
 The problem comes from the fact that the TRILINEAR (and LINEAR and BILINEAR) texture filters by themselves just blur and smear the display more than do anything constructive. So we need to tweak the display options some more to get some use out of TEXTURE FILTER.
 
-Change the HIGH QUALITY RESIZE MODE from OFF to one of the other options. xBRZ seems to provide the best results. Then change the HIGH QUALITY RESIZE MULTIPLIER from OFF to a number. Anything larger than 4x seems to provide diminishing returns (though smaller resolutions do benefit from it). If you're using Zandronum, the HIGH QUALITY RESIZE MODE equivalent is Scale4x, then you switch RESIZE TEXTURES to ON.
+Change the HIGH QUALITY RESIZE MODE from OFF to one of the other options. xBRZ seems to provide the best results. Then change the HIGH QUALITY RESIZE MULTIPLIER from OFF to a number. Anything larger than 4x starts to provide diminishing returns (but can still help on certain detailed close-ups). If you're using Zandronum, the HIGH QUALITY RESIZE MODE equivalent is Scale4x, then you switch RESIZE TEXTURES to ON.
 
 Here are some comparisons:
 
