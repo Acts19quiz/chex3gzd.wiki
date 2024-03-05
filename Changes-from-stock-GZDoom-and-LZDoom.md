@@ -78,18 +78,65 @@ xx(Flem)	// Defined for Chex Quest monster damage type, and in particular the Fl
 
 \src\version.h
 >Make the EXE display Chex names in the default start-up banner header, when it makes INI files, etc.<br/><br/>cq3help.pk3 definition.
+>Add the second line below the first:
+```
+#define BASEWAD "gzdoom.pk3"
+#define HELPWAD "cq3help.pk3"// Acts 19 quiz
+```
+>Make the following changes:
+```
+#define GAMESIG "CQ3"// Acts 19 quiz (used in the start-up header)
+#define GAMENAME "Chex Quest 3"// Acts 19 quiz (used in the Windows/Linux crash reporter, within the game configuration INI, and in g4.9.0 the folders placed in "%USERPROFILE%\Saved Games" and "%USERPROFILE%\Documents\My Games")
+#define WGAMENAME L"Chex\u2122 Quest 3"// Acts 19 quiz (used in the Windows crash reporter)
+#define GAMENAMELOWERCASE "chex3gzd"// Acts 19 quiz (used for the file name of the game configuration INI)
+#define FORUM_URL "https://github.com/Acts19quiz/chex3gzd/issues"
+#define BUGS_FORUM_URL	"https://github.com/Acts19quiz/chex3gzd/issues"
+```
 
 \src\common\rendering\gl_load\gl_interface.cpp (GZDoom only)
->Make the Unsupported OpenGL Version launch error more helpful (Chex 3 GZD's user-base isn't currently active GZDoom users).
+>We need to make the Unsupported OpenGL Version launch error more helpful (Chex 3 GZD's user-base isn't currently active GZDoom users). Replace the first line with everything from the following:
+```
+		I_FatalError("Unsupported OpenGL version.\nAt least OpenGL 3.3 is required to run " GAMENAME ".\n");
+```
+```
+#ifdef _WIN32// Acts 19 quiz
+		I_FatalError("Unsupported OpenGL version.\nAt least OpenGL 3.3 is required to run " GAMENAME ".\nTry selecting \"OpenGL ES\" under \"Video settings\".\n");// Acts 19 quiz
+#elif __APPLE__
+		I_FatalError("Unsupported OpenGL version.\nAt least OpenGL 3.3 is required to run " GAMENAME ".\nTry opening ~/Library/Preferences/" GAMENAMELOWERCASE ".ini and changing the line \"vid_preferbackend=#\" to \"vid_preferbackend=2\".\n");
+#else
+		I_FatalError("Unsupported OpenGL version.\nAt least OpenGL 3.3 is required to run " GAMENAME ".\nTry opening ~/.config/" GAMENAMELOWERCASE "/" GAMENAMELOWERCASE ".ini and changing the line \"vid_preferbackend=#\" to \"vid_preferbackend=2\".\n");
+#endif
+```
 
 \src\common\rendering\hwrenderer\data\hw_cvars.cpp (GZDoom only)
 >Change the default "Texture Filter mode" (CVAR "gl_texture_filter") from the GZDoom default of "Trilinear" to the superior "None" option that most casual players would select if they were aware of it—and often do as soon as they are. ^_-
+```
+CUSTOM_CVARD(Int, gl_texture_filter, 4, CVAR_ARCHIVE|CVAR_GLOBALCONFIG|CVAR_NOINITCALL, "changes the texture filtering settings")
+{
+	if (self < 0 || self > 6) self=4;
+	screen->SetTextureFilterMode();
+}
+```
+```
+CUSTOM_CVARD(Int, gl_texture_filter, 0, CVAR_ARCHIVE|CVAR_GLOBALCONFIG|CVAR_NOINITCALL, "changes the texture filtering settings")// Acts 19 quiz
+{
+	if (self < 0 || self > 6) self=0;// Acts 19 quiz
+	screen->SetTextureFilterMode();
+}
+```
 
 \src\playsim\p_mobj.cpp (LZDoom is \src\p_mobj.cpp)
 >Make the Flem Mine do "Flem"-type damage so they don't harm other Flemoids when attacking. Still strange that slam damage type or behavior can't be modified outside of this EXE edit (besides using ZScript).
+```
+			int newdam = P_DamageMobj (thing, this, this, dam, NAME_Melee);
+```
+```
+			// int newdam = P_DamageMobj (thing, this, this, dam, NAME_Melee);
+			int newdam = P_DamageMobj (thing, this, this, dam, NAME_Flem);
+```
 
 \src\posix\zdoom.xpm<br/>\src\posix\osx\zdoom.icns<br/>\src\r_data\sprites.cpp
->Change the name of the default skin from "Base" to "CornChex(TM)".
+>Change the name of the default skin from `"Base"` to `"CornChex(TM)"`.
 
 \src\win32\deadguy.bmp<br/>\src\win32\icon1.ico<br/>\src\win32\zdoom.rc
 >Change the file description of the Windows EXE and IWAD loader, and DOOM references in the Windows crash box..
