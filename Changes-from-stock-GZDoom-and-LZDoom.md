@@ -10,7 +10,7 @@
 >Rename to "chex3gzd.sf2".
 
 \src\CMakeLists.txt
->Change gzdoom.sf2/lzdoom.sf2 to chex3gzd.sf2.
+>Change gzdoom.sf2/lzdoom.sf2 to chex3gzd.sf2. There are two references in the line.
 
 \src\ct_chat.cpp
 >Modify the default Alt+# chat macros because, after all these years, there's still no way to modify the defaults despite DeHackEd and every other tool available. :-/
