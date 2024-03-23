@@ -26,7 +26,15 @@ CVAR (String, chatmacro8, "I'll get you out of this gunk.", CVAR_ARCHIVE)
 ```
 
 \src\d_iwad.cpp
->Correct the IWAD not found error message to display Chex names instead of DOOM ones.<br/><br/>Also edited to force the IWAD selection box to always display even if there is only one IWAD present. This is because the IWAD selection box isn't just used to select an IWAD. It's also the box used to selectively load dynamic light options, and denying this option to users that only have one IWAD present in the program directory (a common occurrence, particularly in the case of Chex 3 GZD) means the option to load these separate PK3s is rarely if ever displayed. In CQ3's case, this means a single PK3 combining dynamic lights and brightmaps for sprites, and the movie videos presented as the other option.<br/><br/>This change now also means the program (finally) respects users' choice to have "SHOW IWAD SELECTION DIALOGUE" set to "ON", and those that don't want it to show up every time can still set it to "OFF" in OPTIONS>MISCELLANEOUS OPTIONS.<br/><br/>cq3help.pk3 load function.<br/><br/>Make the following substitutions:
+>Correct the IWAD not found error message to display Chex names instead of DOOM ones.
+>
+>Also edited to force the IWAD selection box to always display even if there is only one IWAD present. This is because the IWAD selection box isn't just used to select an IWAD. It's also the box used to selectively load dynamic light options, and denying this option to users that only have one IWAD present in the program directory (a common occurrence, particularly in the case of Chex 3 GZD) means the option to load these separate PK3s is rarely if ever displayed. In CQ3's case, this means a single PK3 combining dynamic lights and brightmaps for sprites, and the movie videos presented as the other option.
+>
+>This change now also means the program (finally) respects users' choice to have "SHOW IWAD SELECTION DIALOGUE" set to "ON", and those that don't want it to show up every time can still set it to "OFF" in OPTIONS>MISCELLANEOUS OPTIONS.
+>
+>cq3help.pk3 load function.
+>
+>Make the following substitutions:
 ```
 *optional_wad)
 *optional_wad, const char *help_wad)// Acts 19 quiz
@@ -44,19 +52,27 @@ optionalwad, helpwad);// Acts 19 quiz
 		I_FatalError ("Cannot find a game IWAD (doom.wad, doom2.wad, heretic.wad, etc.).\n"
 		I_FatalError ("Cannot find a game IWAD (chex.wad, chex3.wad, chex3gzd.ipk3, etc.).\n"// Acts 19 quiz
 ```
->Change both instances of `if (picks.Size() > 1)` to `if (picks.Size() > 0)// Acts 19 quiz`.<br/><br/>Add the second line below the first.
+>Change both instances of `if (picks.Size() > 1)` to `if (picks.Size() > 0)// Acts 19 quiz`.
+>
+>Add the second line below the first.
 ```
 	auto info = mIWadInfos[picks[pick].mInfoIndex];
 	D_AddFile (wadfiles, help_wad, true, -1, GameConfig);// Acts 19 quiz
 ```
 
 \src\d_main.cpp
->Change `"lights.pk3"` to `"cq3gldef.pk3"` and `"brightmaps.pk3"` to `"cq3smk.pk3"`.<br/><br/>Add the second line below the first:
+>Change `"lights.pk3"` to `"cq3gldef.pk3"` and `"brightmaps.pk3"` to `"cq3smk.pk3"`.
+>
+>Add the second line below the first:
 ```
 	FString optionalwad = BaseFileSearch(OPTIONALWAD, NULL, true, GameConfig);
 	FString helpwad = BaseFileSearch(HELPWAD, NULL, true, GameConfig);// Acts 19 quiz
 ```
->Change `iwad, basewad, optionalwad);` to `iwad, basewad, optionalwad, helpwad);// Acts 19 quiz`.<br/><br/>In the GZDoom g4.10.0 fork, the Linux version ("#ifdef \_\_unix\_\_") was edited to always load movies since GZDoom's Linux version of the IWAD selection dialogue box lacks those options (unlike the Windows version), or any options beyond selecting an IWAD (on Windows, this is where users are expected to choose whether or not to load brightmaps or dynamic lights, as well as select Fullscreen). However, [g4.11.0 introduced](https://forum.zdoom.org/viewtopic.php?t=78251) feature parity [between the Windows and Linux](https://github.com/ZDoom/gzdoom/releases/tag/g4.11.0) IWAD selection boxes, so this semi-complicated setup is no longer needed.<br/><br/>(Formerly in chex3.exe, this would also change the start-up banner colour, but this is now handled externally with iwadinfo.)
+>Change `iwad, basewad, optionalwad);` to `iwad, basewad, optionalwad, helpwad);// Acts 19 quiz`.
+>
+>In the GZDoom g4.10.0 fork, the Linux version ("#ifdef \_\_unix\_\_") was edited to always load movies since GZDoom's Linux version of the IWAD selection dialogue box lacks those options (unlike the Windows version), or any options beyond selecting an IWAD (on Windows, this is where users are expected to choose whether or not to load brightmaps or dynamic lights, as well as select Fullscreen). However, [g4.11.0 introduced](https://forum.zdoom.org/viewtopic.php?t=78251) feature parity [between the Windows and Linux](https://github.com/ZDoom/gzdoom/releases/tag/g4.11.0) IWAD selection boxes, so this semi-complicated setup is no longer needed.
+>
+>(Formerly in chex3.exe, this would also change the start-up banner colour, but this is now handled externally with iwadinfo.)
 
 \src\d_main.h
 >Make the following substitutions:
@@ -77,8 +93,9 @@ xx(Flem)	// Defined for Chex Quest monster damage type, and in particular the Fl
 ```
 
 \src\version.h
->Make the EXE display Chex names in the default start-up banner header, when it makes INI files, etc.<br/><br/>cq3help.pk3 definition.
->Add the second line below the first:
+>Make the EXE display Chex names in the default start-up banner header, when it makes INI files, etc.
+>
+>cq3help.pk3 definition. Add the second line below the first:
 ```
 #define BASEWAD "gzdoom.pk3"
 #define HELPWAD "cq3help.pk3"// Acts 19 quiz
@@ -152,7 +169,9 @@ CUSTOM_CVARD(Int, gl_texture_filter, 0, CVAR_ARCHIVE|CVAR_GLOBALCONFIG|CVAR_NOIN
 >Imported "LoadWidescreen" function from [LZDoom 3.88b](https://github.com/drfrag666/gzdoom/releases/tag/3.88b)/GZDoom development version [fba5c78](https://zdoom.org/Changelog/fba5c78/files).
 
 \src\d_main.h
->Enables PAGEDEFS function "setrestarpage" (including D_19StartTitle).<br/><br/>Imported "LoadWidescreen" function from [LZDoom 3.88b](https://github.com/drfrag666/gzdoom/releases/tag/3.88b)/GZDoom development version [fba5c78](https://zdoom.org/Changelog/fba5c78/files).
+>Enables PAGEDEFS function "setrestarpage" (including D_19StartTitle).
+>
+>Imported "LoadWidescreen" function from [LZDoom 3.88b](https://github.com/drfrag666/gzdoom/releases/tag/3.88b)/GZDoom development version [fba5c78](https://zdoom.org/Changelog/fba5c78/files).
 
 \src\p_lnspec.cpp
 >75:Teleport_EndGame hack to make it play the END movie (using D_19StartTitle).
@@ -187,7 +206,11 @@ CUSTOM_CVARD(Int, gl_texture_filter, 0, CVAR_ARCHIVE|CVAR_GLOBALCONFIG|CVAR_NOIN
 
 ## New GEC files (LZDoom only)
 \src\pagedefs.cpp
->Additional "EndPage/setendpage" function added.<br/><br/>Minor changes to fall in line with LZDoom 3.87 coding.<br/><br/>fixed_t references changed to double to fix 64-bit builds.
+>Additional "EndPage/setendpage" function added.
+>
+>Minor changes to fall in line with LZDoom 3.87 coding.
+>
+>fixed_t references changed to double to fix 64-bit builds.
 
 \src\pagedefs.h
 >fixed_t references changed to double to fix 64-bit builds.
