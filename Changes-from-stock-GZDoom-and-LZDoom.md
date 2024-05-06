@@ -61,6 +61,12 @@ optionalwad, helpwad);// Acts 19 quiz
 ```
 
 \src\d_main.cpp
+>Make the following substitution (g4.12 only):
+```
+CVAR(Bool, autoloadwidescreen, true, CVAR_ARCHIVE | CVAR_NOINITCALL | CVAR_GLOBALCONFIG)
+CVAR(Bool, autoloadwidescreen, false, CVAR_ARCHIVE | CVAR_NOINITCALL | CVAR_GLOBALCONFIG)// Acts 19 quiz beta
+```
+
 >Change `"lights.pk3"` to `"cq3gldef.pk3"` and `"brightmaps.pk3"` to `"cq3smk.pk3"`.
 >
 >Add the second line below the first:
@@ -144,9 +150,6 @@ CUSTOM_CVARD(Int, gl_texture_filter, 0, CVAR_ARCHIVE|CVAR_GLOBALCONFIG|CVAR_NOIN
 }
 ```
 
-\src\launcher\settingspage.cpp
->Remove `WidescreenCheckbox` line (g4.12 only).
-
 \src\playsim\p_mobj.cpp (LZDoom is \src\p_mobj.cpp)
 >Make the Flem Mine do "Flem"-type damage so they don't harm other Flemoids when attacking. Still strange that slam damage type or behavior can't be modified outside of this EXE edit (besides using ZScript).
 ```
@@ -163,11 +166,32 @@ CUSTOM_CVARD(Int, gl_texture_filter, 0, CVAR_ARCHIVE|CVAR_GLOBALCONFIG|CVAR_NOIN
 \src\win32\deadguy.bmp<br/>\src\win32\icon1.ico<br/>\src\win32\zdoom.rc
 >Change the file description of the Windows EXE and IWAD loader, and DOOM references in the Windows crash box..
 
-\wadsrc\static\widgets\banner.png
->(g4.12 only)
-
 \wadsrc\static\zscript\ui\menu\readthis.txt
 >Adds the ability to go backwards in the "Read This" screen, along with more controls.
+
+### GZDoom g4.12 edits
+
+\src\launcher\launcherbuttonbar.cpp
+> Make the following substitution:
+```
+PlayButton->SetFrameGeometry(20.0, 10.0, 120.0, PlayButton->GetPreferredHeight());
+PlayButton->SetFrameGeometry(20.0, 10.0, 150.0, PlayButton->GetPreferredHeight());// Acts 19 quiz
+```
+
+\src\launcher\settingspage.cpp
+>Remove or comment out the following lines:
+```
+WidescreenCheckbox->SetText(GStrings("PICKER_WIDESCREEN"));
+WidescreenCheckbox->SetFrameGeometry(w - panelWidth, y, panelWidth, WidescreenCheckbox->GetPreferredHeight());
+```
+
+>Make the following substitution:
+```
+double panelWidth = 120.0;
+double panelWidth = 160.0;// Acts 19 quiz alpha
+```
+
+\wadsrc\static\widgets\banner.png
 
 ## LZDoom (XP/32-bit) edits
 \src\CMakeLists.txt
