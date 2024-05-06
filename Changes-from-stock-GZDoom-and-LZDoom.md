@@ -70,6 +70,8 @@ optionalwad, helpwad);// Acts 19 quiz
 ```
 >Change `iwad, basewad, optionalwad);` to `iwad, basewad, optionalwad, helpwad);// Acts 19 quiz`.
 >
+>In g4.12, this is `iwad.GetChars(), basewad.GetChars(), optionalwad.GetChars(), helpwad.GetChars());// Acts 19 quiz`.
+>
 >In the GZDoom g4.10.0 fork, the Linux version ("#ifdef \_\_unix\_\_") was edited to always load movies since GZDoom's Linux version of the IWAD selection dialogue box lacks those options (unlike the Windows version), or any options beyond selecting an IWAD (on Windows, this is where users are expected to choose whether or not to load brightmaps or dynamic lights, as well as select Fullscreen). However, [g4.11.0 introduced](https://forum.zdoom.org/viewtopic.php?t=78251) feature parity [between the Windows and Linux](https://github.com/ZDoom/gzdoom/releases/tag/g4.11.0) IWAD selection boxes, so this semi-complicated setup is no longer needed.
 >
 >(Formerly in chex3.exe, this would also change the start-up banner colour, but this is now handled externally with iwadinfo.)
@@ -106,8 +108,8 @@ xx(Flem)	// Defined for Chex Quest monster damage type, and in particular the Fl
 #define GAMENAME "Chex Quest 3"// Acts 19 quiz (used in the Windows/Linux crash reporter, within the game configuration INI, and in g4.9.0 the folders placed in "%USERPROFILE%\Saved Games" and "%USERPROFILE%\Documents\My Games")
 #define WGAMENAME L"Chex\u2122 Quest 3"// Acts 19 quiz (used in the Windows crash reporter)
 #define GAMENAMELOWERCASE "chex3gzd"// Acts 19 quiz (used for the file name of the game configuration INI)
-#define FORUM_URL "https://github.com/Acts19quiz/chex3gzd/issues"
-#define BUGS_FORUM_URL	"https://github.com/Acts19quiz/chex3gzd/issues"
+#define FORUM_URL "https://github.com/Acts19quiz/chex3gzd/issues"// Acts 19 quiz
+#define BUGS_FORUM_URL	"https://github.com/Acts19quiz/chex3gzd/issues"// Acts 19 quiz
 ```
 
 \src\common\rendering\gl_load\gl_interface.cpp (GZDoom only)
@@ -117,7 +119,7 @@ xx(Flem)	// Defined for Chex Quest monster damage type, and in particular the Fl
 ```
 ```
 #ifdef _WIN32// Acts 19 quiz
-		I_FatalError("Unsupported OpenGL version.\nAt least OpenGL 3.3 is required to run " GAMENAME ".\nTry selecting \"OpenGL ES\" under \"Video settings\".\n");// Acts 19 quiz
+		I_FatalError("Unsupported OpenGL version.\nAt least OpenGL 3.3 is required to run " GAMENAME ".\nTry selecting \"OpenGL ES\" under \"Video settings\".\n");// Acts 19 quiz ("Video settings" is "Rendering API" in g4.12)
 #elif __APPLE__
 		I_FatalError("Unsupported OpenGL version.\nAt least OpenGL 3.3 is required to run " GAMENAME ".\nTry opening ~/Library/Preferences/" GAMENAMELOWERCASE ".ini and changing the line \"vid_preferbackend=#\" to \"vid_preferbackend=2\".\n");
 #else
@@ -142,6 +144,9 @@ CUSTOM_CVARD(Int, gl_texture_filter, 0, CVAR_ARCHIVE|CVAR_GLOBALCONFIG|CVAR_NOIN
 }
 ```
 
+\src\launcher\settingspage.cpp
+>Remove `WidescreenCheckbox` line (g4.12 only).
+
 \src\playsim\p_mobj.cpp (LZDoom is \src\p_mobj.cpp)
 >Make the Flem Mine do "Flem"-type damage so they don't harm other Flemoids when attacking. Still strange that slam damage type or behavior can't be modified outside of this EXE edit (besides using ZScript).
 ```
@@ -157,6 +162,9 @@ CUSTOM_CVARD(Int, gl_texture_filter, 0, CVAR_ARCHIVE|CVAR_GLOBALCONFIG|CVAR_NOIN
 
 \src\win32\deadguy.bmp<br/>\src\win32\icon1.ico<br/>\src\win32\zdoom.rc
 >Change the file description of the Windows EXE and IWAD loader, and DOOM references in the Windows crash box..
+
+\wadsrc\static\widgets\banner.png
+>(g4.12 only)
 
 \wadsrc\static\zscript\ui\menu\readthis.txt
 >Adds the ability to go backwards in the "Read This" screen, along with more controls.
