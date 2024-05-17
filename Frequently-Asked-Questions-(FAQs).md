@@ -10,7 +10,7 @@ Optionally, you can also go to OPTIONS>DISPLAY OPTIONS>OPENGL RENDERER, and set 
 
 ## Is the TRILINEAR filter really that bad? Is there anything I can do to improve it?
 
-By itself, group testing has found that many players find that it blurs things more than smooths them out, and prefer no texture filtering. However, _**yes**_, there is absolutely a way to make it work and provide a super-smooth display similar to programs like Snes9x.
+By itself, group testing has found that many players find that it blurs things more than smooths them out, and prefer no texture filtering (see [Doomworld](https://www.doomworld.com/forum/topic/141224-source-ports-personal-deal-breakers/?tab=comments#comment-2726984) and [Doomer Boards](https://doomer.boards.net/thread/3253/romero-plays-texture-filtering-turned) for details). However, _**yes**_, there is absolutely a way to make it work and provide a super-smooth display similar to programs like Snes9x.
 
 The problem comes from the fact that the TRILINEAR (and LINEAR and BILINEAR) texture filters by themselves just blur and smear the display more than do anything constructive. So we need to tweak the display options some more to get some use out of TEXTURE FILTER.
 
