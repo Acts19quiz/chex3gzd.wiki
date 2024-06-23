@@ -166,6 +166,12 @@ CUSTOM_CVARD(Int, gl_texture_filter, 0, CVAR_ARCHIVE|CVAR_GLOBALCONFIG|CVAR_NOIN
 \src\win32\deadguy.bmp<br/>\src\win32\icon1.ico<br/>\src\win32\zdoom.rc
 >Change the file description of the Windows EXE and IWAD loader, and DOOM references in the Windows crash box..
 
+\wadsrc\static\engine\commonbinds.txt
+>Comment out `+jump` and `crouch` references (since this is a one-game engine, and Chex Quest is meant to be played without them).
+
+\wadsrc\static\engine\defbinds.txt
+>Comment out `+jump` and `crouch` references.
+
 \wadsrc\static\zscript\ui\menu\readthis.txt
 >Adds the ability to go backwards in the "Read This" screen, along with more controls.
 
