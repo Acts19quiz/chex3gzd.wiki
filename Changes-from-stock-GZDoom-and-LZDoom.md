@@ -53,6 +53,7 @@ optionalwad, helpwad);// Acts 19 quiz
 		I_FatalError ("Cannot find a game IWAD (chex.wad, chex3.wad, chex3gzd.ipk3, etc.).\n"// Acts 19 quiz
 ```
 >Change both instances of `if (picks.Size() > 1)` to `if (picks.Size() > 0)// Acts 19 quiz`.
+>* This isn't necessary with GZDoom g4.13.0 or later.
 >
 >Add the second line below the first.
 ```
@@ -64,7 +65,7 @@ optionalwad, helpwad);// Acts 19 quiz
 >Make the following substitution (g4.12 only):
 ```
 CVAR(Bool, autoloadwidescreen, true, CVAR_ARCHIVE | CVAR_NOINITCALL | CVAR_GLOBALCONFIG)
-CVAR(Bool, autoloadwidescreen, false, CVAR_ARCHIVE | CVAR_NOINITCALL | CVAR_GLOBALCONFIG)// Acts 19 quiz beta
+CVAR(Bool, autoloadwidescreen, false, CVAR_ARCHIVE | CVAR_NOINITCALL | CVAR_GLOBALCONFIG)// Acts 19 quiz
 ```
 
 >Change `"lights.pk3"` to `"cq3gldef.pk3"` and `"brightmaps.pk3"` to `"cq3smk.pk3"`.
@@ -123,6 +124,7 @@ xx(Flem)	// Defined for Chex Quest monster damage type, and in particular the Fl
 ```
 		I_FatalError("Unsupported OpenGL version.\nAt least OpenGL 3.3 is required to run " GAMENAME ".\n");
 ```
+>If GZDoom g4.12.2 or earlier:
 ```
 #ifdef _WIN32// Acts 19 quiz
 		I_FatalError("Unsupported OpenGL version.\nAt least OpenGL 3.3 is required to run " GAMENAME ".\nTry selecting \"OpenGL ES\" under \"Video settings\".\n");// Acts 19 quiz ("Video settings" is "Rendering API" in g4.12)
@@ -131,6 +133,10 @@ xx(Flem)	// Defined for Chex Quest monster damage type, and in particular the Fl
 #else
 		I_FatalError("Unsupported OpenGL version.\nAt least OpenGL 3.3 is required to run " GAMENAME ".\nTry opening ~/.config/" GAMENAMELOWERCASE "/" GAMENAMELOWERCASE ".ini and changing the line \"vid_preferbackend=#\" to \"vid_preferbackend=2\".\n");
 #endif
+```
+>If GZDoom g4.13.0 or later:
+```
+		I_FatalError("Unsupported OpenGL version.\nAt least OpenGL 3.3 is required to run " GAMENAME ".\nTry selecting \"OpenGL ES\" under \"Video settings\".\n");// Acts 19 quiz ("Video settings" is "Rendering API" in g4.12)
 ```
 
 \src\common\rendering\hwrenderer\data\hw_cvars.cpp (GZDoom only)
@@ -181,11 +187,12 @@ PlayButton->SetFrameGeometry(20.0, 10.0, 150.0, PlayButton->GetPreferredHeight()
 \src\launcher\settingspage.cpp
 >Remove or comment out the following lines:
 ```
-WidescreenCheckbox->SetText(GStrings("PICKER_WIDESCREEN"));
+WidescreenCheckbox->SetText(GStrings
 WidescreenCheckbox->SetFrameGeometry(w - panelWidth, y, panelWidth, WidescreenCheckbox->GetPreferredHeight());
 ```
 
 >Make the following substitution:
+>* Not necessary with g4.13.0 and later.
 ```
 double panelWidth = 120.0;
 double panelWidth = 160.0;// Acts 19 quiz alpha
@@ -196,6 +203,13 @@ double panelWidth = 160.0;// Acts 19 quiz alpha
 
 \wadsrc\static\engine\defbinds.txt
 >Comment out `+jump` and `crouch` references.
+
+\wadsrc\static\language.0
+>* Only GZDoom g4.11.0 and later.
+>
+>Change the text for "PICKER_PLAY" to "Play Chex™ Quest 3!". Add "[needs re-translation]" note. Keep translations.
+>
+>Change the text for "PICKER_BRIGHTMAPS" to "Movies". Add "[needs re-translation]" note. Delete all translations since they'll be wrong.
 
 \wadsrc\static\widgets\banner.png
 
@@ -222,6 +236,76 @@ double panelWidth = 160.0;// Acts 19 quiz alpha
 
 \wadsrc\static\defbinds.txt
 >Comment out `+jump` and `crouch` references.
+
+## LZDoom Zscript Security Updates
+
+[Zandronum Discord server message](https://discord.com/channels/297616756636254218/297616756636254218/1314646420220940349)<br/>[ZDoom message board post](https://forum.zdoom.org/viewtopic.php?p=1257274#p1257274)<br/>[Vulnerability proof of concept](https://github.com/Chainmanner/GZDoom-Arbitrary-Code-Execution-via-ZScript-PoC)
+
+We are including as many of the ZScript security patches from [GZDoom g4.13.2](https://github.com/ZDoom/gzdoom/releases/tag/g4.13.2) as possible into Chex 3 GZD's LZDoom 3.87c base.<br/><br/><br/>\src\statistics.cpp
+> [Change the following in function "static void LevelStatEntry"](https://github.com/ZDoom/gzdoom/commit/3c36102eed62a6388c1bfc1a7d194630c0469496) from:
+```
+	strcpy(s.name, level);
+	strcpy(s.info, text);
+```
+>To:
+```
+	strncpy(s.name, level, sizeof(s.name) - 1);
+	s.name[sizeof(s.name) - 1] = '\0';
+
+	strncpy(s.info, text, sizeof(s.info) - 1);
+	s.info[sizeof(s.info) - 1] = '\0';
+```
+
+\src\scripting\backend\codegen.cpp
+> [Add the following under "auto sfunc = static_cast<VMScriptFunction *>(ctx.Function->Variants[0].Implementation);"](https://github.com/ZDoom/gzdoom/commit/adeb48d5986b023777115c0350b7fe1ad77d08f1):
+```
+		// Acts 19 quiz
+		const unsigned MAX_STACK_ALLOC = 512 * 1024; // Windows stack is 1 MB, but we cannot go up there without problems
+		if (uint64_t(ValueType->Size) + uint64_t(sfunc->ExtraSpace) > MAX_STACK_ALLOC)
+		{
+			ScriptPosition.Message(MSG_ERROR, "%s exceeds max. allowed size of 512kb for local variables at variable %s", sfunc->Name.GetChars(), Name.GetChars());
+			delete this;
+			return nullptr;
+		}
+```
+\src\scripting\zscript\zcc_compile.cpp
+> [Add the following above "baseType = NewArray(baseType, size);"](https://github.com/ZDoom/gzdoom/commit/2cbb980388786e88625f6b993065e998a46360ce):
+```
+		if (uint64_t(size) * baseType->Size > 0x7fffffff)// Acts 19 quiz
+		{
+			Error(arraysize, "Array size overflow. Total size must be less than 2GB");
+			return TypeError;
+		}
+```
+> [In function "ZCCCompiler::ProcessDefaultProperty", Change the following below "else if (namenode->SiblingNext->SiblingNext == namenode)" from](https://github.com/ZDoom/gzdoom/commit/b84d28e9a7ff61cd4d12468d994463a1e3cb7c1c):
+```
+		// a two-name property
+		propname << FName(namenode->Id) << "." << FName(static_cast<ZCC_Identifier *>(namenode->SiblingNext)->Id);
+```
+> To:
+```
+		// Acts 19 quiz
+		FName name(namenode->Id);
+
+		if (name == NAME_self)
+		{
+			name = cls->TypeName;
+		}
+
+		// a two-name property
+		propname << name.GetChars() << "." << FName(static_cast<ZCC_Identifier*>(namenode->SiblingNext)->Id).GetChars();
+```
+> In function "ZCCCompiler::ProcessDefaultFlag", add the following below "else if (namenode->SiblingNext->SiblingNext == namenode)":
+```
+		// a two-name flag
+
+		if(namenode->Id == NAME_self)// Acts 19 quiz
+		{
+			n1 = cls->TypeName.GetChars();
+		}
+
+
+```
 
 ## GEC source edits (LZDoom only)
 \src\d_main.cpp
