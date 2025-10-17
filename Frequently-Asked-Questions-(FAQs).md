@@ -46,7 +46,7 @@ Finally, do note that while the high-quality scaler enables the Trilinear filter
 You don't have to use the included engine (chex3gzd.exe) if you don't want to. Though the expanded help (F1), videos, and teaser demos won't work, there are alternate engines you can download separately and play Chex Quest 3 v2.x (chex3gzd.ipk3) with (this is also not an exhaustive list):
 
 * [ZDoom](https://zdoom.org/downloads) (minimum version 2.8.0)
-* [LZDoom](https://github.com/drfrag666/gzdoom/releases/tag/3.88b) (3.88b)
+* [LZDoom](https://github.com/drfrag666/lzdoom/releases) (minimum version 3.88b)
 * [GZDoom](https://zdoom.org/downloads)
   * 1.7.0 is the minimum version that will run chex3gzd.ipk3, but the dynamic lights won't render correctly on 3D sectors up through g2.2.0.
   * g2.3.0 though g2.4.0 is the sweet spot for older GZDoom.
