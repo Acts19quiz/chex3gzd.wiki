@@ -167,7 +167,7 @@ CUSTOM_CVARD(Int, gl_texture_filter, 0, CVAR_ARCHIVE|CVAR_GLOBALCONFIG|CVAR_NOIN
 ```
 
 \src\posix\zdoom.xpm<br/>\src\posix\osx\zdoom.icns<br/>\src\r_data\sprites.cpp
->Change the name of the default skin from `"Base"` to `"CornChex(TM)"`.
+>Change the name of the default skin from `"Base"` to `"CornChx"`.
 
 \src\win32\deadguy.bmp<br/>\src\win32\icon1.ico<br/>\src\win32\zdoom.rc
 >Change the file description of the Windows EXE and IWAD loader, and DOOM references in the Windows crash box..
